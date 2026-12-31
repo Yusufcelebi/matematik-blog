@@ -10,6 +10,14 @@
         "num": 1,
         "text": "$dx$ ifadesi okunuş olarak $x$'e göre diferansiyel anlamına gelir."
       }
+    ],
+    "title_en": "Introduction to Differential Equations",
+    "body_en": "$\\frac{df}{dx}$ is a derivative symbol. While $d$ present in the expression denotes the concept of differential found in infinitesimal analysis, $f$ is the function whose derivative with respect to $x$ will be taken. [1]",
+    "sidenotes_en": [
+      {
+        "num": 1,
+        "text": "The expression $dx$ is read as the differential with respect to $x$."
+      }
     ]
   },
   {
