@@ -1,5 +1,13 @@
 [
   {
+    "id": "not-1798742764016",
+    "title": "Birim Eleman ve Ters Eleman Tekliği",
+    "category": "Grup Teorisi",
+    "date": "2026-12-31",
+    "body": "Teorem. $(G,*)$ bir grup olmak üzere aşağıda verilen ifadeler sağlanır.\n\\begin{enumerate}\n\\item $G$'nin birim elemanı tektir.\n\\item $G$'nin her etkisiz elemanı tektir.\n\\end{enumerate}\nİspat. \\begin{enumerate}\n\\item \n\n:::Adım 1: İki farklı birim eleman varsayalım\n$e$ ve $e'$ elemanları $G$ grubunun iki birim elemanı olsun.\n:::\n\n:::Adım 2: Birim eleman tanımını kullanalım\n$e$ birim eleman olduğu için her $a \\in G$ için $e * a = a$ olur. Burada $a = e'$ seçersek $e * e' = e'$ bulunur.\n:::\n\n:::Adım 3: Simetrik olarak diğer elemanı kullanalım\n$e'$ de birim eleman olduğundan $e * e' = e$ olur.\n:::\n\n:::Sonuç\nElde edilen iki eşitlikten $e = e * e' = e'$ bulunur. Yani birim eleman tektir. $\\square$\n:::\n\n\\item\n\n:::Adım 1: İki farklı ters eleman varsayalım\n$a \\in G$ olmak üzere $b, c \\in G$ elemanları $a$'nın birbirinden farklı iki tersi olsunlar.\n:::\n\n:::Adım 2: Ters eleman tanımını kullanalım\n$b$, $a$'nın bir tersi olduğundan\n$$a * b = b * a = e$$\nyazılabilir.\n:::\n\n:::Adım 3: $c$ için de Ters eleman tanımını kullanalım\n$c$, $a$'nın bir tersi olduğundan\n$$a * c = c * a = e$$\nyazılabilir.\n:::\n\n:::Adım 4: Birim eleman ve birleşmelilik tanımını kullanarak eşitliği gösterelim\n$$b = b * e = b * (a * c) = (b * a) * c = e * c = c$$\n:::\n\n:::Sonuç\nVarsayım olan birbirinden farklı $b$ ve $c$ elemanları eşit elde edildi. Bu bir çelişkidir. O halde, grup yapısında her ters eleman tektir.\n:::\n\\end{enumerate}",
+    "sidenotes": []
+  },
+  {
     "id": "not-1798739615317",
     "title": "Cebirsel Yapı Örnekleri",
     "category": "Grup Teorisi",
