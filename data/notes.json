@@ -111,6 +111,30 @@
         "num": 5,
         "text": "Bu elemana kümenin işlem üzerinde ters eleman formu denir."
       }
+    ],
+    "title_en": "Conditions for Being a Group",
+    "body_en": "Let $G \\neq \\emptyset$ [1] and let the set $G$ be endowed with a binary operation $*$.\nFor the pair $(G,*)$ to algebraically define a group, it must satisfy a certain set of conditions given below.\n1- For all $∀a,b \\in G$, $a*b \\in G$ must hold. [2]\n2- For all $∀a,b,c \\in G$, $(a*b)*c = a*(b*c)$ must hold. [3]\n3- There exists $∃e \\in G$ such that for all $∀a \\in G$, the equalities $a*e = a = e*a$ hold. [4]\n4- There exists $∃b \\in G$ such that for all $∀a \\in G$, the equalities $a*b = e = b*a$ hold, and $b = a^{-1}$. [5]\n\nEven though any pair $(G,*)$ satisfying these four properties as an algebraic structure is called a group, it can be said that not every pair is a group.\nTherefore, special terminology exists for pairs satisfying certain conditions;\n\nA pair $(G,*)$ satisfying properties 1 and 2 is called a semi-group.\nA pair $(G,*)$ satisfying properties 1, 2, and 3 is called a monoid.\nThus, every group is a monoid and also a semi-group, and every monoid is a semi-group, while the converses are not true.\nFor examples: [[not-1798739615317|Examples of Algebraic Structures]]",
+    "sidenotes_en": [
+      {
+        "num": 1,
+        "text": "In group theories, the sets chosen will generally be non-empty."
+      },
+      {
+        "num": 2,
+        "text": "This property is called the closure of the set or a binary operation."
+      },
+      {
+        "num": 3,
+        "text": "This property is called the associativity of the operation on the set."
+      },
+      {
+        "num": 4,
+        "text": "This element is called the identity (neutral) element of the set under the operation."
+      },
+      {
+        "num": 5,
+        "text": "This element is called the inverse element form of the set under the operation."
+      }
     ]
   }
 ]
