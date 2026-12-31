@@ -1,5 +1,58 @@
 [
   {
+    "id": "not-1798746913958",
+    "title": "Grup Olma Şartları",
+    "category": "Grup Teorisi",
+    "date": "2026-12-31",
+    "body": "$G \\neq \\emptyset$ [1] ve $G$ kümesi $*$ işlemi üzerine kurulmuş olsun. \n$(G,*)$ ikilisinin cebirsel olarak bir grup belirtebilmesi için aşağıda verilen bir takım şartları sağlaması gerekir.\n1- $∀a,b \\in G$ için $a*b \\in G$ sağlanmalıdır. [2]\n2- $∀a,b,c \\in G$ için $(a*b)*c = a*(b*c)$ sağlanmalıdır. [3]\n3- $∀a \\in G$ için $a*e = a = e*a$ eşitliklerini sağlayacak $∃e \\in G$. [4]\n4- $∀a \\in G$ için $a*b = e = b*a$ eşitliklerini sağlayacak $∃b \\in G$ ve $b = a^{-1}$. [5]\n\nCebirsel yapı olarak bu dört özelliği sağlayan her $(G,*)$ ikilisi birer grup olarak adlandırılırsa bile her ikilinin bir grup olmayacağı söylenebilir.\nBu sebeple belirli şartları sağlayan ikililer için özel isimlendirmeler mevcuttur;\n\n1 ve 2 numaralı özellikleri sağlayan $(G,*)$ ikilisine yarı-grup denir.\n1, 2 ve 3 numaralı özellikleri sağlayan $(G,*)$ ikilisine ise monoid denir.\nBu sebeple her grup bir monoid ve aynı zamanda bir yarı-grup, her monoid bir yarı-grup iken tersleri doğru değildir.\nÖrnekler için: [[not-1798739615317|Cebirsel Yapı Örnekleri]]",
+    "sidenotes": [
+      {
+        "num": 1,
+        "text": "Cebir teorilerinde alınan kümeler genellikle boş kümeden farklı seçilecektir. "
+      },
+      {
+        "num": 2,
+        "text": "Bu duruma kümenin kapalılığı veya ikili işlem denir."
+      },
+      {
+        "num": 3,
+        "text": "Bu duruma işlemin küme üzerinde birleşmeliliği denir."
+      },
+      {
+        "num": 4,
+        "text": "Bu elemana kümenin işlem üzerindeki birim (etkisiz) elemanı denir. "
+      },
+      {
+        "num": 5,
+        "text": "Bu elemana kümenin işlem üzerinde ters eleman formu denir."
+      }
+    ],
+    "title_en": "Conditions for Being a Group",
+    "body_en": "Let $G \\neq \\emptyset$ [1] and let the set $G$ be equipped with the operation $*$.\nFor the pair $(G,*)$ to algebraically define a group, it must satisfy a certain set of conditions given below.\n1- For all $∀a,b \\in G$, $a*b \\in G$ must be satisfied. [2]\n2- For all $∀a,b,c \\in G$, $(a*b)*c = a*(b*c)$ must be satisfied. [3]\n3- There exists $∃e \\in G$ such that for all $∀a \\in G$, the equalities $a*e = a = e*a$ hold. [4]\n4- There exists $∃b \\in G$ such that for all $∀a \\in G$, the equalities $a*b = e = b*a$ hold, where $b = a^{-1}$. [5]\n\nEven though any pair $(G,*)$ satisfying these four properties as an algebraic structure is called a group, it can be said that not every pair is a group.\nFor this reason, there are special designations for pairs satisfying specific conditions;\n\nA pair $(G,*)$ satisfying properties 1 and 2 is called a semi-group.\nA pair $(G,*)$ satisfying properties 1, 2, and 3 is called a monoid.\nTherefore, every group is a monoid and also a semi-group, and every monoid is a semi-group, while the converses are not true.\nFor examples: [[not-1798739615317|Examples of Algebraic Structures]]",
+    "sidenotes_en": [
+      {
+        "num": 1,
+        "text": "In group theory, the sets chosen will generally be selected as non-empty sets."
+      },
+      {
+        "num": 2,
+        "text": "This property is called the closure of the set or a binary operation."
+      },
+      {
+        "num": 3,
+        "text": "This property is called the associativity of the operation on the set."
+      },
+      {
+        "num": 4,
+        "text": "This element is called the identity (neutral) element of the set under the operation."
+      },
+      {
+        "num": 5,
+        "text": "This element is called the inverse element form of the set under the operation."
+      }
+    ]
+  },
+  {
     "id": "not-1798743102658",
     "title": "Diferansiyel Denklemlere Giriş",
     "category": "Diferansiyel Denklemler",
