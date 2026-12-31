@@ -33,6 +33,9 @@
     button:hover { border-color: var(--blue); color: var(--blue); }
     button.active { background: rgba(88,166,255,0.14); border-color: var(--blue); color: var(--blue); }
     button.primary { background: var(--accent); color: #051208; border-color: var(--accent); font-weight: 600; }
+    button.translate-btn { background: rgba(88,166,255,0.16); color: var(--blue); border-color: rgba(88,166,255,0.45); font-weight: 600; }
+    button.translate-btn:hover { background: var(--blue); color: #071019; }
+    button.translate-btn:disabled { opacity: 0.55; cursor: wait; }
     button.danger { color: var(--danger); border-color: transparent; background: transparent; padding: 0.25rem 0.5rem; }
     button.danger:hover { background: rgba(248,81,73,0.15); border-color: var(--danger); }
 
@@ -48,7 +51,7 @@
     .title-input { flex: 1; min-width: 200px; background: transparent; border: none; border-bottom: 1px solid var(--border); color: var(--text); font-size: 1.55rem; font-weight: 700; padding: 0.3rem 0; outline: none; }
     .cat-input { width: 200px; max-width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 0.45rem 0.7rem; border-radius: 6px; font-size: 0.84rem; outline: none; }
 
-    .lang-tabs { display: flex; gap: 0.4rem; margin-bottom: 0.55rem; }
+    .lang-tabs { display: flex; gap: 0.4rem; margin-bottom: 0.55rem; align-items: center; flex-wrap: wrap; }
     .quick-bar { display: flex; gap: 0.35rem; margin-bottom: 0.55rem; flex-wrap: wrap; }
     .quick-bar button { padding: 0.28rem 0.58rem; font-size: 0.75rem; }
 
@@ -79,7 +82,6 @@
     #previewPane ul, #previewPane ol { margin: 0.4rem 0 0.9rem 1.4rem; }
     .sn-ref-prev { color: var(--blue); font-size: 0.75rem; vertical-align: super; font-weight: 700; }
 
-    /* Tek Bar Birleşik İspat Önizlemesi */
     .step-group-prev { background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 8px; margin: 0.8rem 0; overflow: hidden; }
     .step-group-prev details.step-block-prev { border: none; border-bottom: 1px solid var(--border); margin: 0; border-radius: 0; padding: 0; }
     .step-group-prev details.step-block-prev:last-child { border-bottom: none; }
@@ -131,6 +133,8 @@
     <input type="text" id="ghRepo" placeholder="örnek: matematik-blog">
     <label>Fine-grained Personal Access Token</label>
     <input type="password" id="ghToken" placeholder="github_pat_...">
+    <label>Gemini API Key (Opsiyonel — Otomatik Çeviri için)</label>
+    <input type="password" id="geminiKeyInput" placeholder="AIza...">
     <button class="primary" style="width:100%; padding:0.7rem;" onclick="saveAuth()">Giriş Yap</button>
   </div>
 </div>
@@ -158,6 +162,8 @@
     <div class="lang-tabs">
       <button id="editLangTr" class="active" onclick="switchEditLang('tr')">Türkçe (TR)</button>
       <button id="editLangEn" onclick="switchEditLang('en')">English (EN)</button>
+      <button id="translateBtn" class="translate-btn" onclick="autoTranslateToEnglish()">TR → EN Çevir</button>
+      <button style="margin-left:auto; font-size:0.74rem;" onclick="setGeminiKey()" title="Gemini API Key güncelle">API Key</button>
     </div>
 
     <div class="meta-row">
@@ -254,9 +260,19 @@
     const u = document.getElementById('ghUser').value.trim();
     const r = document.getElementById('ghRepo').value.trim();
     const t = document.getElementById('ghToken').value.trim();
-    if (!u || !r || !t) return alert('Lütfen tüm alanları doldurun.');
+    const g = document.getElementById('geminiKeyInput').value.trim();
+    if (!u || !r || !t) return alert('Lütfen GitHub bilgilerini doldurun.');
     localStorage.setItem('gh_user', u); localStorage.setItem('gh_repo', r); localStorage.setItem('gh_token', t);
+    if (g) localStorage.setItem('gemini_api_key', g);
     checkAuth();
+  }
+  function setGeminiKey() {
+    const current = localStorage.getItem('gemini_api_key') || '';
+    const next = prompt('Gemini API Key girin (aistudio.google.com üzerinden ücretsiz alabilirsiniz):', current);
+    if (next !== null) {
+      if (next.trim()) localStorage.setItem('gemini_api_key', next.trim());
+      else localStorage.removeItem('gemini_api_key');
+    }
   }
   function logout() { localStorage.removeItem('gh_token'); location.reload(); }
   function getApiConfig() {
@@ -264,6 +280,82 @@
       apiUrl: `https://api.github.com/repos/${localStorage.getItem('gh_user')}/${localStorage.getItem('gh_repo')}/contents/data/notes.json`,
       headers: { 'Authorization': `Bearer ${localStorage.getItem('gh_token')}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' }
     };
+  }
+
+  // --- Otomatik TR -> EN Akademik Matematik Çevirisi (Gemini API) ---
+  async function autoTranslateToEnglish() {
+    syncInputsToState();
+    const trTitle = (draftState.title || '').trim();
+    const trBody = (draftState.body || '').trim();
+    if (!trTitle && !trBody) return alert('Önce Türkçe (TR) sekmesine bir başlık veya içerik yazın.');
+
+    let apiKey = localStorage.getItem('gemini_api_key');
+    if (!apiKey) {
+      apiKey = prompt('Çeviri için Gemini API Key girin (tarayıcıda saklanır):');
+      if (!apiKey || !apiKey.trim()) return;
+      apiKey = apiKey.trim();
+      localStorage.setItem('gemini_api_key', apiKey);
+    }
+
+    const btn = document.getElementById('translateBtn');
+    const status = document.getElementById('statusBar');
+    btn.disabled = true;
+    btn.textContent = 'Çevriliyor...';
+    status.textContent = 'Gemini ile TR → EN çevriliyor...';
+
+    const payloadToTranslate = {
+      title: trTitle,
+      body: trBody,
+      sidenotes: (draftState.sidenotes || []).filter(s => (s.text || '').trim())
+    };
+
+    const systemPrompt = `You are a professional academic mathematics translator translating Turkish lecture notes to English.
+Rules:
+1. Return ONLY valid JSON with exact keys: "title", "body", "sidenotes" (array of { "num": number, "text": string }).
+2. Keep ALL LaTeX formulas ($...$, $$...$$, commands) EXACTLY unchanged.
+3. Keep ALL internal links [[id|Label]] structure intact (never change the id before |, only translate Label).
+4. Keep ALL sidenote markers [1], [2] and step block delimiters :::Title\\nContent\\n::: EXACTLY intact (translate only the step title and content inside).
+5. Use accurate academic mathematical terminology (e.g., "birim eleman" -> "identity element", "ters eleman" -> "inverse element", "teklik" -> "uniqueness").`;
+
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            role: 'user',
+            parts: [{ text: systemPrompt + '\n\nInput JSON:\n' + JSON.stringify(payloadToTranslate) }]
+          }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.2
+          }
+        })
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error?.message || ('HTTP ' + res.status));
+      }
+
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const translated = JSON.parse(rawText);
+
+      draftState.title_en = translated.title || '';
+      draftState.body_en = translated.body || '';
+      draftState.sidenotes_en = Array.isArray(translated.sidenotes) ? translated.sidenotes : [];
+
+      saveDraft();
+      switchEditLang('en');
+      status.textContent = 'EN çeviri hazır! Kontrol edip yayınlayabilirsin.';
+    } catch (err) {
+      status.textContent = 'Çeviri hatası: ' + err.message;
+      alert('Çeviri sırasında hata oluştu: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'TR → EN Çevir';
+    }
   }
 
   function syncInputsToState() {
