@@ -31,21 +31,23 @@
       padding: 0 1.25rem;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      gap: 1rem;
+      gap: 0.75rem;
     }
-    .brand { font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
-    .toolbar { display: flex; gap: 0.5rem; align-items: center; }
+    .brand { font-weight: 600; font-size: 0.95rem; white-space: nowrap; display: flex; align-items: center; gap: 0.6rem; }
+    .editing-badge { font-size: 0.72rem; background: rgba(88, 166, 255, 0.15); color: var(--blue); border: 1px solid rgba(88,166,255,0.3); padding: 0.2rem 0.5rem; border-radius: 99px; }
+    .toolbar { display: flex; gap: 0.45rem; align-items: center; flex-wrap: nowrap; }
 
     button {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 0.42rem 0.85rem;
+      padding: 0.42rem 0.8rem;
       border-radius: 6px;
       cursor: pointer;
       font-size: 0.82rem;
       font-weight: 500;
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
     button:hover { border-color: var(--blue); color: var(--blue); }
     button.active { background: rgba(88, 166, 255, 0.14); border-color: var(--blue); color: var(--blue); }
@@ -71,121 +73,61 @@
     }
 
     /* Ana Çalışma Alanı */
-    .workspace {
-      display: flex;
-      height: calc(100vh - 56px);
-      width: 100%;
-    }
+    .workspace { display: flex; height: calc(100vh - 56px); width: 100%; }
 
-    /* Sol: Editör */
+    /* Editör */
     .editor-pane {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      overflow-y: auto;
-      padding: 1.25rem 2rem;
-      min-width: 320px;
+      flex: 1; display: flex; flex-direction: column; height: 100%;
+      overflow-y: auto; padding: 1.25rem 2rem; min-width: 320px;
     }
-    .meta-row {
-      display: flex;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-      align-items: center;
-    }
+    .meta-row { display: flex; gap: 0.75rem; margin-bottom: 0.75rem; align-items: center; }
     .title-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--border);
-      color: var(--text);
-      font-size: 1.75rem;
-      font-weight: 700;
-      padding: 0.4rem 0;
-      outline: none;
+      flex: 1; background: transparent; border: none; border-bottom: 1px solid var(--border);
+      color: var(--text); font-size: 1.75rem; font-weight: 700; padding: 0.4rem 0; outline: none;
     }
     .title-input:focus { border-bottom-color: var(--blue); }
     .cat-input {
-      width: 210px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.5rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      outline: none;
+      width: 210px; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; outline: none;
     }
     .body-textarea {
-      flex: 1;
-      min-height: 55vh;
-      width: 100%;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
-      font-family: "JetBrains Mono", "Fira Code", monospace;
-      font-size: 0.95rem;
-      line-height: 1.7;
-      resize: none;
-      outline: none;
+      flex: 1; min-height: 55vh; width: 100%; background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem;
+      font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 0.95rem;
+      line-height: 1.7; resize: none; outline: none;
     }
     .body-textarea:focus { border-color: var(--blue); }
 
-    /* Yan Notlar Bölümü (Editör Altı) */
+    /* Yan Notlar */
     .sidenotes-section {
-      margin-top: 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.9rem 1rem;
+      margin-top: 1rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.9rem 1rem;
     }
-    .sidenotes-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;
-    }
+    .sidenotes-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
     .sidenotes-header span { font-size: 0.82rem; color: var(--muted); }
-    .sn-item {
-      display: flex; gap: 0.5rem; align-items: flex-start; margin-bottom: 0.5rem;
-    }
+    .sn-item { display: flex; gap: 0.5rem; align-items: flex-start; margin-bottom: 0.5rem; }
     .sn-badge {
       background: rgba(88, 166, 255, 0.15); color: var(--blue);
-      border: 1px solid rgba(88, 166, 255, 0.3);
-      padding: 0.35rem 0.55rem; border-radius: 5px; font-size: 0.8rem; font-weight: 600;
-      min-width: 42px; text-align: center;
+      border: 1px solid rgba(88, 166, 255, 0.3); padding: 0.35rem 0.55rem;
+      border-radius: 5px; font-size: 0.8rem; font-weight: 600; min-width: 42px; text-align: center;
     }
     .sn-input {
-      flex: 1; background: var(--bg); color: var(--text);
-      border: 1px solid var(--border); border-radius: 5px;
-      padding: 0.45rem 0.7rem; font-size: 0.85rem; outline: none;
+      flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 5px; padding: 0.45rem 0.7rem; font-size: 0.85rem; outline: none;
     }
     .sn-input:focus { border-color: var(--blue); }
 
     /* Sağ Açılır-Kapanır Panel */
     .side-drawer {
-      width: 430px;
-      max-width: 48vw;
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      transition: width 0.25s ease, opacity 0.2s ease;
-      overflow: hidden;
+      width: 440px; max-width: 48vw; background: var(--surface); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; height: 100%;
+      transition: width 0.25s ease, opacity 0.2s ease; overflow: hidden;
     }
-    .side-drawer.closed {
-      width: 0;
-      border-left: none;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .drawer-tabs {
-      display: flex; border-bottom: 1px solid var(--border); padding: 0.5rem 0.75rem; gap: 0.5rem;
-    }
-    .drawer-content {
-      flex: 1; overflow-y: auto; padding: 1.25rem;
-    }
+    .side-drawer.closed { width: 0; border-left: none; opacity: 0; pointer-events: none; }
+    .drawer-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0.5rem 0.75rem; gap: 0.4rem; }
+    .drawer-content { flex: 1; overflow-y: auto; padding: 1.25rem; }
 
-    /* Önizleme Kutusu */
+    /* Önizleme */
     #previewPane h1 { font-size: 1.5rem; margin-bottom: 0.3rem; }
     #previewPane .p-cat { color: var(--blue); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
     #previewPane .p-body { line-height: 1.75; font-size: 0.98rem; }
@@ -194,17 +136,13 @@
 
     /* LaTeX Arama Motoru */
     .latex-search-input {
-      width: 100%; background: var(--bg); color: var(--text);
-      border: 1px solid var(--border); border-radius: 6px;
-      padding: 0.6rem 0.8rem; font-size: 0.88rem; margin-bottom: 1rem; outline: none;
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.6rem 0.8rem; font-size: 0.88rem; margin-bottom: 1rem; outline: none;
     }
     .latex-search-input:focus { border-color: var(--blue); }
     .latex-card {
       background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
       padding: 0.75rem 0.9rem; margin-bottom: 0.65rem;
-    }
-    .latex-card-top {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;
     }
     .latex-label { font-size: 0.8rem; color: var(--muted); }
     .latex-render { font-size: 1.15rem; margin: 0.4rem 0; overflow-x: auto; }
@@ -212,16 +150,25 @@
       background: var(--surface-2); color: #a5d6ff; padding: 0.35rem 0.55rem;
       border-radius: 4px; font-family: monospace; font-size: 0.8rem; word-break: break-all;
     }
-    .latex-actions { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
+    .latex-actions { display: flex; gap: 0.4rem; margin-top: 0.5rem; flex-wrap: wrap; }
     .latex-actions button { padding: 0.25rem 0.55rem; font-size: 0.75rem; }
 
+    /* Notlarım (Düzenleme/Silme) Listesi */
+    .manage-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.85rem; margin-bottom: 0.65rem;
+    }
+    .manage-card.editing { border-color: var(--blue); }
+    .manage-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .manage-meta { font-size: 0.76rem; color: var(--muted); margin-bottom: 0.6rem; }
+    .manage-actions { display: flex; gap: 0.45rem; }
+
     .hidden { display: none !important; }
-    #statusBar { font-size: 0.8rem; color: var(--muted); margin-right: 0.5rem; }
+    #statusBar { font-size: 0.8rem; color: var(--muted); margin-right: 0.3rem; }
   </style>
 </head>
 <body>
 
-<!-- Giriş Ekranı -->
 <div id="loginOverlay">
   <div class="login-card">
     <h2>Not Stüdyosu Girişi</h2>
@@ -235,31 +182,32 @@
   </div>
 </div>
 
-<!-- Üst Bar -->
 <header>
-  <div class="brand">Not Yazım Stüdyosu</div>
+  <div class="brand">
+    <span>Not Yazım Stüdyosu</span>
+    <span id="editingBadge" class="editing-badge hidden">Düzenleniyor</span>
+  </div>
   <div class="toolbar">
-    <span id="statusBar">Taslak kaydedildi</span>
+    <span id="statusBar">Taslak hazır</span>
+    <button onclick="startNewNote()">+ Yeni Not</button>
+    <button id="btnNotes" onclick="toggleDrawer('notes')">Notlarım</button>
     <button id="btnPreview" class="active" onclick="toggleDrawer('preview')">Önizleme</button>
     <button id="btnLatex" onclick="toggleDrawer('latex')">LaTeX Ara</button>
-    <button class="primary" onclick="publishToGitHub()">Yayınla</button>
+    <button class="primary" id="publishBtn" onclick="publishToGitHub()">Yayınla</button>
     <a href="index.html"><button>Ana Site</button></a>
-    <button class="danger" onclick="logout()" title="Çıkış Yap">Çıkış</button>
+    <button class="danger" onclick="logout()">Çıkış</button>
   </div>
 </header>
 
-<!-- Ana Çalışma Alanı -->
 <div class="workspace">
-  <!-- Sol: Tam Boyutlu Editör -->
   <div class="editor-pane">
     <div class="meta-row">
       <input type="text" id="noteTitle" class="title-input" placeholder="Not Başlığı..." oninput="onContentChange()">
       <input type="text" id="noteCategory" class="cat-input" placeholder="Kategori (ör: Grup Teorisi)" oninput="onContentChange()">
     </div>
 
-    <textarea id="noteBody" class="body-textarea" placeholder="İçeriğinizi buraya yazın...&#10;&#10;Satır içi formül: $x^2 + y^2 = z^2$&#10;Blok formül:&#10;$$G \cong H$$&#10;Yan not eklemek için cümlenin sonuna [1] yazın ve aşağıdaki listeden 'Yan Not Ekle' deyin." oninput="onContentChange()"></textarea>
+    <textarea id="noteBody" class="body-textarea" placeholder="İçeriğinizi buraya yazın...&#10;&#10;Satır içi formül: $G \neq \emptyset$&#10;Blok formül:&#10;$$G \cong H$$&#10;Yan not eklemek için cümlenin sonuna [1] yazın ve aşağıdan '+ Yan Not Ekle' deyin." oninput="onContentChange()"></textarea>
 
-    <!-- Yan Notlar Yöneticisi -->
     <div class="sidenotes-section">
       <div class="sidenotes-header">
         <span><strong>Yan Notlar:</strong> Metinde <code>[1]</code>, <code>[2]</code> yazdığın yere karşılık gelen açıklamalar.</span>
@@ -269,35 +217,43 @@
     </div>
   </div>
 
-  <!-- Sağ: Açılır-Kapanır Panel -->
   <aside id="sideDrawer" class="side-drawer">
     <div class="drawer-tabs">
-      <button id="tabPreview" class="active" onclick="switchDrawerTab('preview')">Canlı Önizleme</button>
-      <button id="tabLatex" onclick="switchDrawerTab('latex')">LaTeX Arama Motoru</button>
+      <button id="tabPreview" class="active" onclick="switchDrawerTab('preview')">Önizleme</button>
+      <button id="tabLatex" onclick="switchDrawerTab('latex')">LaTeX Ara</button>
+      <button id="tabNotes" onclick="switchDrawerTab('notes')">Notlarım</button>
       <button style="margin-left:auto;" onclick="closeDrawer()">✕</button>
     </div>
 
-    <!-- Sekme 1: Canlı Önizleme -->
     <div id="previewPane" class="drawer-content">
       <div class="p-cat" id="prevCat"></div>
       <h1 id="prevTitle">Başlıksız Not</h1>
       <div class="p-body" id="prevBody"></div>
     </div>
 
-    <!-- Sekme 2: LaTeX Arama Motoru -->
     <div id="latexPane" class="drawer-content hidden">
-      <input type="text" id="latexSearch" class="latex-search-input" placeholder="Ara: kesir, integral, matris, sigma, grup, ok..." oninput="renderLatexLibrary()">
+      <input type="text" id="latexSearch" class="latex-search-input" placeholder="Ara: eşit değil, kesir, grup, matris, her, vardır..." oninput="renderLatexLibrary()">
       <div id="latexResults"></div>
+    </div>
+
+    <div id="notesPane" class="drawer-content hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+        <span style="font-size:0.82rem; color:var(--muted);">Yayınlanmış Notlar</span>
+        <button onclick="fetchNotesList()">Yenile</button>
+      </div>
+      <div id="manageNotesList"><div style="color:var(--muted); font-size:0.85rem;">Yükleniyor...</div></div>
     </div>
   </aside>
 </div>
 
 <script>
-  // --- LaTeX Kütüphanesi ---
   const LATEX_SNIPPETS = [
+    { name: 'Eşit Değil', tags: 'esit degil neq not equal', code: '\\neq' },
     { name: 'Kesir', tags: 'kesir bolu frac', code: '\\frac{a}{b}' },
     { name: 'Karekök / n. Kök', tags: 'kok karekok sqrt', code: '\\sqrt[n]{x}' },
     { name: 'Üs ve Alt İndis', tags: 'us alt indis kuvvet', code: 'x_{i}^{2}' },
+    { name: 'Artı/Eksi ve Eksi/Artı', tags: 'arti eksi pm mp', code: 'a \\pm b, \\quad a \\mp b' },
+    { name: 'Çarpma Noktası / Çarpı', tags: 'carpma nokta cdot times ast', code: 'a \\cdot b, \\quad a \\times b, \\quad a * b' },
     { name: 'Toplam (Sigma)', tags: 'toplam sigma sum', code: '\\sum_{i=1}^{n} a_i' },
     { name: 'Çarpım (Pi)', tags: 'carpim pi prod', code: '\\prod_{i=1}^{n} a_i' },
     { name: 'Belirli İntegral', tags: 'integral alan', code: '\\int_{a}^{b} f(x)\\,dx' },
@@ -307,33 +263,44 @@
     { name: '2x2 Matris', tags: 'matris pmatrix', code: '\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}' },
     { name: 'Determinant', tags: 'determinant det vmatrix', code: '\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}' },
     { name: 'Parçalı Fonksiyon', tags: 'parcali cases', code: 'f(x) = \\begin{cases} x^2 & x \\ge 0 \\\\ -x & x < 0 \\end{cases}' },
-    { name: 'Denklem Sistemi / Hizalama', tags: 'hizala align denklem', code: '\\begin{aligned} x + y &= 1 \\\\ x - y &= 3 \\end{aligned}' },
+    { name: 'Hizalı Denklem Sistemi', tags: 'hizala align denklem', code: '\\begin{aligned} x + y &= 1 \\\\ x - y &= 3 \\end{aligned}' },
     { name: 'Binom Katsayısı', tags: 'binom kombinasyon', code: '\\binom{n}{k}' },
     { name: 'İzomorftur', tags: 'izomorf grup cebir cong', code: 'G \\cong H' },
     { name: 'Normal Alt Grup', tags: 'normal alt grup triangle', code: 'N \\trianglelefteq G' },
+    { name: 'Alt Grup', tags: 'alt grup kucuk esit leq', code: 'H \\leq G' },
     { name: 'Bölüm Grubu', tags: 'bolum grubu quotient', code: 'G / N' },
+    { name: 'Çekirdek / Görüntü / Boyut', tags: 'cekirdek goruntu boyut ker im dim', code: '\\ker(\\varphi), \\quad \\operatorname{Im}(\\varphi), \\quad \\dim(V)' },
     { name: 'Modüler Denklik', tags: 'mod moduler equiv', code: 'a \\equiv b \\pmod{n}' },
+    { name: 'Denk Değildir', tags: 'denk degil not equiv', code: 'a \\not\\equiv b \\pmod{n}' },
+    { name: 'EBOB (gcd)', tags: 'ebob gcd bolen', code: '\\gcd(a, b) = 1' },
+    { name: 'Böler / Bölmez', tags: 'boler bolmez mid nmid', code: 'a \\mid b, \\quad a \\nmid b' },
     { name: 'Elemanıdır / Değildir', tags: 'eleman kume in notin', code: 'x \\in A, \\quad y \\notin B' },
     { name: 'Alt Küme / Öz Alt Küme', tags: 'alt kume subset', code: 'A \\subseteq B, \\quad A \\subsetneq B' },
+    { name: 'Küme Farkı', tags: 'kume farki setminus', code: 'A \\setminus B' },
     { name: 'Birleşim ve Kesişim', tags: 'birlesim kesisim cup cap', code: 'A \\cup B, \\quad A \\cap B' },
-    { name: 'Boş Küme', tags: 'bos kume empty', code: '\\emptyset' },
+    { name: 'Boş Küme', tags: 'bos kume empty varnothing', code: '\\emptyset' },
     { name: 'Sayı Kümeleri (N, Z, Q, R, C)', tags: 'sayi kumesi reel dogal tam', code: '\\mathbb{N}, \\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}, \\mathbb{C}' },
-    { name: 'Her / Vardır', tags: 'mantik her vardir forall exists', code: '\\forall x \\in \\mathbb{R}, \\; \\exists y > 0' },
+    { name: 'Her / Vardır / Yoktur', tags: 'mantik her vardir yoktur forall exists nexists', code: '\\forall, \\quad \\exists, \\quad \\nexists' },
+    { name: 'Değil / Ve / Veya', tags: 'mantik degil ve veya neg land lor', code: '\\neg P, \\quad P \\land Q, \\quad P \\lor Q' },
     { name: 'Gerektirir / Ancak ve Ancak', tags: 'ok ise ancak iff implies', code: 'P \\implies Q, \\quad P \\iff Q' },
+    { name: 'Fonksiyon Tanımı', tags: 'fonksiyon ok mapsto to', code: 'f: A \\to B, \\quad x \\mapsto f(x)' },
     { name: 'Sonsuz', tags: 'sonsuz infinity', code: '\\infty' },
-    { name: 'Yaklaşık Eşit', tags: 'yaklasik approx', code: 'a \\approx b' },
+    { name: 'Yaklaşık Eşit / Benzer', tags: 'yaklasik benzer approx sim simeq', code: 'a \\approx b, \\quad A \\sim B' },
     { name: 'Küçük/Büyük Eşit', tags: 'esitsizlik kucuk buyuk leq geq', code: 'x \\le y, \\quad y \\ge z' },
-    { name: 'Yunan Harfleri (α, β, γ, δ, ε, θ, λ, π, σ, φ, ω)', tags: 'yunan alpha beta gamma delta epsilon theta lambda pi sigma phi omega', code: '\\alpha, \\beta, \\gamma, \\delta, \\varepsilon, \\theta, \\lambda, \\pi, \\sigma, \\varphi, \\omega' },
+    { name: 'Yunan Harfleri', tags: 'yunan alpha beta gamma delta epsilon theta lambda pi sigma phi omega', code: '\\alpha, \\beta, \\gamma, \\delta, \\varepsilon, \\theta, \\lambda, \\pi, \\sigma, \\varphi, \\omega' },
     { name: 'Norm / Mutlak Değer', tags: 'norm mutlak deger', code: '\\|v\\|, \\quad |x|' },
-    { name: 'İç Çarpım', tags: 'ic carpim inner product langle rangle', code: '\\langle u, v \\rangle' },
-    { name: 'Vektör / Şapka', tags: 'vektor sapka ok vec hat', code: '\\vec{v}, \\quad \\hat{u}' }
+    { name: 'İç Çarpım / Üretilen Grup', tags: 'ic carpim uretilen langle rangle', code: '\\langle g \\rangle' },
+    { name: 'Vektör / Şapka / Çizgi', tags: 'vektor sapka cizgi vec hat overline', code: '\\vec{v}, \\quad \\hat{u}, \\quad \\overline{x}' },
+    { name: 'Formül İçi Metin', tags: 'metin text yazi', code: '\\text{ ve }' }
   ];
 
   let sidenotes = [];
   let currentTab = 'preview';
   let drawerOpen = true;
+  let editingNoteId = null;
+  let remoteNotes = [];
+  let remoteSha = undefined;
 
-  // --- Auth ---
   function checkAuth() {
     if (localStorage.getItem('gh_token')) {
       document.getElementById('loginOverlay').classList.add('hidden');
@@ -357,7 +324,20 @@
     location.reload();
   }
 
-  // --- Sağ Panel Kontrolleri ---
+  function getApiConfig() {
+    const user = localStorage.getItem('gh_user');
+    const repo = localStorage.getItem('gh_repo');
+    const token = localStorage.getItem('gh_token');
+    return {
+      apiUrl: `https://api.github.com/repos/${user}/${repo}/contents/data/notes.json`,
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      }
+    };
+  }
+
   function toggleDrawer(tab) {
     const drawer = document.getElementById('sideDrawer');
     if (drawerOpen && currentTab === tab) {
@@ -371,22 +351,19 @@
   function closeDrawer() {
     drawerOpen = false;
     document.getElementById('sideDrawer').classList.add('closed');
-    document.getElementById('btnPreview').classList.remove('active');
-    document.getElementById('btnLatex').classList.remove('active');
+    ['btnPreview', 'btnLatex', 'btnNotes'].forEach(id => document.getElementById(id).classList.remove('active'));
   }
   function switchDrawerTab(tab) {
     currentTab = tab;
-    const isPrev = tab === 'preview';
-    document.getElementById('previewPane').classList.toggle('hidden', !isPrev);
-    document.getElementById('latexPane').classList.toggle('hidden', isPrev);
-    document.getElementById('tabPreview').classList.toggle('active', isPrev);
-    document.getElementById('tabLatex').classList.toggle('active', !isPrev);
-    document.getElementById('btnPreview').classList.toggle('active', drawerOpen && isPrev);
-    document.getElementById('btnLatex').classList.toggle('active', drawerOpen && !isPrev);
-    if (isPrev) updatePreview();
+    ['preview', 'latex', 'notes'].forEach(t => {
+      document.getElementById(t + 'Pane').classList.toggle('hidden', t !== tab);
+      document.getElementById('tab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
+      document.getElementById('btn' + t[0].toUpperCase() + t.slice(1)).classList.toggle('active', drawerOpen && t === tab);
+    });
+    if (tab === 'preview') updatePreview();
+    if (tab === 'notes') fetchNotesList();
   }
 
-  // --- Yan Notlar ---
   function addSidenote(text = '') {
     const nextNum = sidenotes.length ? Math.max(...sidenotes.map(s => s.num)) + 1 : 1;
     sidenotes.push({ num: nextNum, text });
@@ -411,25 +388,46 @@
     list.innerHTML = sidenotes.map((sn, i) => `
       <div class="sn-item">
         <div class="sn-badge">[${sn.num}]</div>
-        <input class="sn-input" value="${sn.text.replace(/"/g, '&quot;')}" placeholder="Açıklama (LaTeX yazılabilir: $x^2$)" oninput="updateSidenote(${i}, this.value)">
+        <input class="sn-input" value="${(sn.text || '').replace(/"/g, '&quot;')}" placeholder="Açıklama (LaTeX yazılabilir: $x^2$)" oninput="updateSidenote(${i}, this.value)">
         <button class="danger" onclick="removeSidenote(${i})" title="Sil">✕</button>
       </div>
     `).join('');
   }
 
-  // --- İçerik & Taslak ---
+  function setEditingState(id) {
+    editingNoteId = id;
+    const badge = document.getElementById('editingBadge');
+    const pubBtn = document.getElementById('publishBtn');
+    if (id) {
+      badge.classList.remove('hidden');
+      pubBtn.textContent = 'Güncelle';
+    } else {
+      badge.classList.add('hidden');
+      pubBtn.textContent = 'Yayınla';
+    }
+  }
+
+  function startNewNote() {
+    setEditingState(null);
+    document.getElementById('noteTitle').value = '';
+    document.getElementById('noteCategory').value = '';
+    document.getElementById('noteBody').value = '';
+    sidenotes = [];
+    renderSidenotes();
+    onContentChange();
+  }
+
   function onContentChange() {
     updatePreview();
     saveDraft();
   }
   function saveDraft() {
-    const draft = {
+    localStorage.setItem('note_draft', JSON.stringify({
       title: document.getElementById('noteTitle').value,
       category: document.getElementById('noteCategory').value,
       body: document.getElementById('noteBody').value,
       sidenotes
-    };
-    localStorage.setItem('note_draft', JSON.stringify(draft));
+    }));
     document.getElementById('statusBar').textContent = 'Taslak kaydedildi';
   }
   function loadDraft() {
@@ -445,22 +443,16 @@
     } catch {}
   }
 
-  // --- Canlı Önizleme ---
   function updatePreview() {
-    const title = document.getElementById('noteTitle').value || 'Başlıksız Not';
-    const cat = document.getElementById('noteCategory').value || 'Genel';
+    document.getElementById('prevTitle').textContent = document.getElementById('noteTitle').value || 'Başlıksız Not';
+    document.getElementById('prevCat').textContent = document.getElementById('noteCategory').value || 'Genel';
     const body = document.getElementById('noteBody').value;
-
-    document.getElementById('prevTitle').textContent = title;
-    document.getElementById('prevCat').textContent = cat;
-
     const htmlBody = body
       .split('\n\n')
       .map(p => `<p>${p.replace(/\[(\d+)\]/g, '<span class="sn-ref-prev">[$1]</span>').replace(/\n/g, '<br>')}</p>`)
       .join('');
     const prevEl = document.getElementById('prevBody');
     prevEl.innerHTML = htmlBody || '<span style="color:var(--muted);">Yazmaya başladığında burada görünecek...</span>';
-
     if (window.renderMathInElement) {
       renderMathInElement(prevEl, {
         delimiters: [
@@ -472,7 +464,6 @@
     }
   }
 
-  // --- LaTeX Arama Motoru ---
   function renderLatexLibrary() {
     const q = (document.getElementById('latexSearch').value || '').toLowerCase().trim();
     const filtered = LATEX_SNIPPETS.filter(item =>
@@ -483,14 +474,12 @@
     const container = document.getElementById('latexResults');
     container.innerHTML = filtered.map(item => `
       <div class="latex-card">
-        <div class="latex-card-top">
-          <span class="latex-label">${item.name}</span>
-        </div>
+        <div class="latex-label">${item.name}</div>
         <div class="latex-render">$$${item.code}$$</div>
         <div class="latex-code">${item.code}</div>
         <div class="latex-actions">
-          <button onclick='insertAtCursor(${JSON.stringify("$" + item.code + "$")})'>İmlece Ekle ($...$)</button>
-          <button onclick='insertAtCursor(${JSON.stringify("\n$$\n" + item.code + "\n$$\n")})'>Blok Ekle ($$...$$)</button>
+          <button onclick='insertAtCursor(${JSON.stringify("$" + item.code + "$")})'>İmlece ($...$)</button>
+          <button onclick='insertAtCursor(${JSON.stringify("\n$$\n" + item.code + "\n$$\n")})'>Blok ($$...$$)</button>
           <button onclick='copyLatex(${JSON.stringify(item.code)})'>Kopyala</button>
         </div>
       </div>
@@ -513,40 +502,106 @@
     ta.selectionStart = ta.selectionEnd = start + text.length;
     onContentChange();
   }
-
   function copyLatex(code) {
     navigator.clipboard.writeText(code);
-    document.getElementById('statusBar').textContent = 'LaTeX kodu kopyalandı!';
+    document.getElementById('statusBar').textContent = 'LaTeX kopyalandı!';
     setTimeout(() => document.getElementById('statusBar').textContent = 'Taslak kaydedildi', 2000);
   }
 
-  // --- GitHub'a Yayınla ---
+  // --- Notlarım (Listeleme, Düzenleme, Silme) ---
+  async function fetchNotesList() {
+    const listEl = document.getElementById('manageNotesList');
+    listEl.innerHTML = '<div style="color:var(--muted); font-size:0.85rem;">GitHub\'dan yükleniyor...</div>';
+    const { apiUrl, headers } = getApiConfig();
+    try {
+      const res = await fetch(apiUrl + '?t=' + Date.now(), { headers });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      remoteSha = data.sha;
+      remoteNotes = JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g, '')))));
+      renderManageNotes();
+    } catch (e) {
+      listEl.innerHTML = `<div style="color:var(--danger); font-size:0.85rem;">Yüklenemedi: ${e.message}</div>`;
+    }
+  }
+
+  function renderManageNotes() {
+    const listEl = document.getElementById('manageNotesList');
+    if (!remoteNotes.length) {
+      listEl.innerHTML = '<div style="color:var(--muted); font-size:0.85rem;">Henüz yayınlanmış not yok.</div>';
+      return;
+    }
+    listEl.innerHTML = remoteNotes.map(n => `
+      <div class="manage-card ${n.id === editingNoteId ? 'editing' : ''}">
+        <div class="manage-title">${n.title}</div>
+        <div class="manage-meta">${n.category} · ${n.date}</div>
+        <div class="manage-actions">
+          <button onclick="loadNoteForEdit('${n.id}')">Düzenle</button>
+          <button class="danger" onclick="deleteNote('${n.id}')">Sil</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function loadNoteForEdit(id) {
+    const note = remoteNotes.find(n => n.id === id);
+    if (!note) return;
+    setEditingState(note.id);
+    document.getElementById('noteTitle').value = note.title || '';
+    document.getElementById('noteCategory').value = note.category || '';
+    document.getElementById('noteBody').value = note.body || '';
+    sidenotes = Array.isArray(note.sidenotes) ? JSON.parse(JSON.stringify(note.sidenotes)) : [];
+    renderSidenotes();
+    onContentChange();
+    renderManageNotes();
+    document.getElementById('statusBar').textContent = 'Düzenleme modu';
+  }
+
+  async function deleteNote(id) {
+    const note = remoteNotes.find(n => n.id === id);
+    if (!note || !confirm(`"${note.title}" notunu silmek istediğine emin misin?`)) return;
+    const status = document.getElementById('statusBar');
+    status.textContent = 'Siliniyor...';
+    const { apiUrl, headers } = getApiConfig();
+    try {
+      const getRes = await fetch(apiUrl + '?t=' + Date.now(), { headers });
+      const fileData = await getRes.json();
+      let notes = JSON.parse(decodeURIComponent(escape(atob(fileData.content.replace(/\n/g, '')))));
+      notes = notes.filter(n => n.id !== id);
+
+      const updated = btoa(unescape(encodeURIComponent(JSON.stringify(notes, null, 2))));
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({ message: `Not silindi: ${note.title}`, content: updated, sha: fileData.sha })
+      });
+      if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
+      if (editingNoteId === id) startNewNote();
+      remoteNotes = notes;
+      renderManageNotes();
+      status.textContent = 'Not silindi!';
+    } catch (e) {
+      status.textContent = 'Silme hatası: ' + e.message;
+    }
+  }
+
   async function publishToGitHub() {
     const status = document.getElementById('statusBar');
-    status.textContent = 'Yayınlanıyor...';
-
-    const user = localStorage.getItem('gh_user');
-    const repo = localStorage.getItem('gh_repo');
-    const token = localStorage.getItem('gh_token');
-    const apiUrl = `https://api.github.com/repos/${user}/${repo}/contents/data/notes.json`;
-    const headers = {
-      'Authorization': `Bearer ${token}`,
-      'Accept': 'application/vnd.github+json',
-      'Content-Type': 'application/json'
-    };
+    status.textContent = editingNoteId ? 'Güncelleniyor...' : 'Yayınlanıyor...';
+    const { apiUrl, headers } = getApiConfig();
 
     try {
       let notes = [];
       let sha = undefined;
-      const getRes = await fetch(apiUrl, { headers });
+      const getRes = await fetch(apiUrl + '?t=' + Date.now(), { headers });
       if (getRes.ok) {
         const data = await getRes.json();
         sha = data.sha;
         notes = JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g, '')))));
       }
 
-      const newNote = {
-        id: 'not-' + Date.now(),
+      const payload = {
+        id: editingNoteId || ('not-' + Date.now()),
         title: document.getElementById('noteTitle').value.trim() || 'Başlıksız Not',
         category: document.getElementById('noteCategory').value.trim() || 'Genel',
         date: new Date().toISOString().split('T')[0],
@@ -554,18 +609,31 @@
         sidenotes: sidenotes.filter(s => s.text.trim())
       };
 
-      notes.unshift(newNote);
+      if (editingNoteId) {
+        const idx = notes.findIndex(n => n.id === editingNoteId);
+        if (idx >= 0) notes[idx] = payload;
+        else notes.unshift(payload);
+      } else {
+        notes.unshift(payload);
+      }
+
       const updated = btoa(unescape(encodeURIComponent(JSON.stringify(notes, null, 2))));
       const putRes = await fetch(apiUrl, {
         method: 'PUT',
         headers,
-        body: JSON.stringify({ message: `Yeni not: ${newNote.title}`, content: updated, sha })
+        body: JSON.stringify({
+          message: `${editingNoteId ? 'Not güncellendi' : 'Yeni not'}: ${payload.title}`,
+          content: updated,
+          sha
+        })
       });
 
       if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
-      status.textContent = 'Yayınlandı!';
+      remoteNotes = notes;
+      status.textContent = editingNoteId ? 'Güncellendi!' : 'Yayınlandı!';
       status.style.color = '#3fb950';
       setTimeout(() => { status.style.color = 'var(--muted)'; }, 3000);
+      if (currentTab === 'notes') renderManageNotes();
     } catch (e) {
       status.textContent = 'Hata: ' + e.message;
       status.style.color = '#f85149';
