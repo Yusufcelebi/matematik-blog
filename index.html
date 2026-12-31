@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Araştırma ve Ders Notları</title>
+  <title>Matematik & Araştırma Notları</title>
   <!-- KaTeX LaTeX Desteği -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -30,7 +30,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.2rem 2rem;
+      padding: 1.1rem 2rem;
       border-bottom: 1px solid var(--border);
       background: rgba(15, 17, 21, 0.85);
       backdrop-filter: blur(10px);
@@ -38,16 +38,16 @@
       top: 0;
       z-index: 100;
     }
-    header h1 { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.5px; }
-    .controls { display: flex; gap: 0.75rem; align-items: center; }
+    header h1 { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.4px; }
+    .controls { display: flex; gap: 0.65rem; align-items: center; }
     button {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 0.45rem 0.9rem;
+      padding: 0.42rem 0.85rem;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       transition: all 0.25s ease;
     }
     button:hover, button.active {
@@ -58,9 +58,9 @@
     /* Ana Düzen */
     .layout {
       display: grid;
-      grid-template-columns: 260px 1fr 300px;
-      min-height: calc(100vh - 64px);
-      transition: grid-template-columns 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      grid-template-columns: 260px 1fr 310px;
+      min-height: calc(100vh - 61px);
+      transition: grid-template-columns 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .layout.hide-sidenotes {
       grid-template-columns: 260px 1fr 0px;
@@ -69,15 +69,15 @@
     /* Sol Menü */
     aside.sidebar {
       border-right: 1px solid var(--border);
-      padding: 1.5rem 1rem;
+      padding: 1.25rem 1rem;
       background: var(--surface);
     }
     .note-item {
-      padding: 0.75rem 1rem;
+      padding: 0.75rem 0.9rem;
       border-radius: 8px;
       cursor: pointer;
-      margin-bottom: 0.5rem;
-      transition: all 0.25s ease;
+      margin-bottom: 0.45rem;
+      transition: all 0.22s ease;
       border: 1px solid transparent;
     }
     .note-item:hover { background: rgba(255,255,255,0.03); }
@@ -85,8 +85,8 @@
       background: rgba(88, 166, 255, 0.1);
       border-color: rgba(88, 166, 255, 0.3);
     }
-    .note-item .title { font-size: 0.95rem; font-weight: 500; }
-    .note-item .meta { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+    .note-item .title { font-size: 0.93rem; font-weight: 500; }
+    .note-item .meta { font-size: 0.74rem; color: var(--muted); margin-top: 0.15rem; }
 
     /* Orta İçerik */
     main.content {
@@ -96,63 +96,103 @@
       width: 100%;
       opacity: 1;
       transform: translateY(0);
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.28s ease, transform 0.28s ease;
     }
     main.content.fade-out {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(10px);
     }
     .article-tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--accent);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
-    .article-title { font-size: 2.2rem; margin-bottom: 0.5rem; line-height: 1.25; }
-    .article-date { font-size: 0.85rem; color: var(--muted); margin-bottom: 2.5rem; }
-    .article-body p { margin-bottom: 1.3rem; font-size: 1.05rem; }
+    .article-title { font-size: 2.15rem; margin-bottom: 0.45rem; line-height: 1.25; }
+    .article-date { font-size: 0.84rem; color: var(--muted); margin-bottom: 2.2rem; }
+    .article-body p { margin-bottom: 1.25rem; font-size: 1.04rem; }
+
     .sn-ref {
       color: var(--accent);
       font-weight: 600;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       vertical-align: super;
       cursor: pointer;
       padding: 0 3px;
+      transition: opacity 0.2s;
+    }
+    .sn-ref:hover { text-decoration: underline; }
+
+    .note-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(88, 166, 255, 0.6);
+      cursor: pointer;
+      padding: 0 2px;
+      transition: all 0.2s ease;
+    }
+    .note-link:hover {
+      background: rgba(88, 166, 255, 0.12);
+      border-bottom-style: solid;
     }
 
     /* Sağ Yan Notlar Paneli */
     aside.sidenotes {
       border-left: 1px solid var(--border);
-      padding: 2rem 1.2rem;
+      padding: 1.5rem 1.2rem;
       background: var(--sidenote-bg);
       overflow-y: auto;
       overflow-x: hidden;
-      transition: opacity 0.3s ease, padding 0.4s ease;
+      transition: opacity 0.25s ease, padding 0.35s ease;
     }
     .layout.hide-sidenotes aside.sidenotes {
       opacity: 0;
       padding: 0;
       border-left: none;
     }
+    .sidenotes-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.5rem;
+    }
+    .sidenotes-head h3 {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .sidenotes-head button {
+      padding: 0.28rem 0.6rem;
+      font-size: 0.74rem;
+    }
     .sidenote-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
-      padding: 1rem;
+      padding: 0.95rem 1rem;
       border-radius: 6px;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
       font-size: 0.88rem;
-      color: var(--muted);
-      transition: all 0.25s ease;
-    }
-    .sidenote-card.highlighted {
-      border-color: var(--accent);
       color: var(--text);
-      transform: translateX(-4px);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      animation: fadeInCard 0.25s ease;
     }
-    .sidenote-card strong { color: var(--accent); display: block; margin-bottom: 0.3rem; }
+    .sidenote-card strong { color: var(--accent); display: block; margin-bottom: 0.3rem; font-size: 0.82rem; }
+    .sidenote-empty {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.6;
+      padding: 0.8rem;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+    }
+    @keyframes fadeInCard {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     @media (max-width: 960px) {
       .layout { grid-template-columns: 1fr; }
@@ -168,7 +208,6 @@
   <h1>Matematik & Araştırma Notları</h1>
   <div class="controls">
     <button id="toggleSidenotes" class="active">Yan Notları Gizle</button>
-    <a href="admin.html"><button>Stüdyo (Giriş)</button></a>
   </div>
 </header>
 
@@ -176,7 +215,10 @@
   <aside class="sidebar" id="noteList"></aside>
   <main class="content" id="articleContainer"></main>
   <aside class="sidenotes" id="sidenotesContainer">
-    <h3 style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem; text-transform:uppercase; letter-spacing:1px;">Yan Notlar</h3>
+    <div class="sidenotes-head">
+      <h3>Yan Notlar</h3>
+      <button id="toggleAllSidenotes" onclick="toggleShowAllSidenotes()">Tümünü Göster</button>
+    </div>
     <div id="sidenotesList"></div>
   </aside>
 </div>
@@ -184,6 +226,8 @@
 <script>
   let notesData = [];
   let currentNoteId = null;
+  let activeSidenoteNum = null;
+  let showAllSidenotes = false;
 
   const layout = document.getElementById('layout');
   const toggleBtn = document.getElementById('toggleSidenotes');
@@ -194,22 +238,21 @@
     toggleBtn.classList.toggle('active', !hidden);
   });
 
+  function toggleShowAllSidenotes() {
+    showAllSidenotes = !showAllSidenotes;
+    const btn = document.getElementById('toggleAllSidenotes');
+    btn.textContent = showAllSidenotes ? 'Sadece Seçili' : 'Tümünü Göster';
+    btn.classList.toggle('active', showAllSidenotes);
+    renderSidenotesPanel();
+  }
+
   async function loadNotes() {
     try {
       const res = await fetch('data/notes.json?t=' + Date.now());
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       notesData = await res.json();
     } catch (e) {
-      // İlk kurulumda dosya henüz yoksa örnek veri göster
-      notesData = [{
-        id: 'ornek-1',
-        title: 'Sylow Teoremlerine Giriş',
-        category: 'Soyut Cebir',
-        date: '2026-12-31',
-        body: 'Sonlu bir $G$ grubunun mertebesi $|G| = p^k m$ şeklinde yazılsın. [1] Burada $p$ asal ve $\\gcd(p, m) = 1$ olmak üzere, $G$ grubunun $p^k$ mertebeli en az bir alt grubu vardır.\n\n$$n_p \\equiv 1 \\pmod{p} \\quad \\text{ve} \\quad n_p \\mid m$$',
-        sidenotes: [
-          { num: 1, text: 'Bu ayrıştırma Aritmetiğin Temel Teoremi ile garantilenir. $n_p$, Sylow $p$-alt gruplarının sayısıdır.' }
-        ]
-      }];
+      notesData = [];
     }
     renderSidebar();
     if (notesData.length > 0) selectNote(notesData[0].id);
@@ -217,6 +260,10 @@
 
   function renderSidebar() {
     const list = document.getElementById('noteList');
+    if (!notesData.length) {
+      list.innerHTML = '<div style="color:var(--muted); font-size:0.85rem; padding:0.5rem;">Henüz yayınlanmış not yok.</div>';
+      return;
+    }
     list.innerHTML = notesData.map(n => `
       <div class="note-item ${n.id === currentNoteId ? 'active' : ''}" onclick="selectNote('${n.id}')">
         <div class="title">${n.title}</div>
@@ -225,58 +272,106 @@
     `).join('');
   }
 
+  function renderMath(el) {
+    if (window.renderMathInElement) {
+      renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  }
+
+  function formatBody(text) {
+    return text
+      .split('\n\n')
+      .map(block => {
+        const processed = block
+          // ID ile not linkleme: [[not-id|Görünen Metin]] veya [[not-id]]
+          .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id, label) => {
+            const target = notesData.find(n => n.id === id.trim());
+            const textLabel = label ? label.trim() : (target ? target.title : id.trim());
+            return `<a class="note-link" onclick="selectNote('${id.trim()}')">${textLabel}</a>`;
+          })
+          // Yan not referansları: [1], [2]
+          .replace(/\[(\d+)\]/g, `<span class="sn-ref" onclick="openSidenote($1)">[$1]</span>`)
+          // Satır sonlarını koru
+          .replace(/\n/g, '<br>');
+        return `<p>${processed}</p>`;
+      })
+      .join('');
+  }
+
   function selectNote(id) {
-    currentNoteId = id;
     const note = notesData.find(n => n.id === id);
     if (!note) return;
+    currentNoteId = id;
+    activeSidenoteNum = null;
+    showAllSidenotes = false;
+    const allBtn = document.getElementById('toggleAllSidenotes');
+    allBtn.textContent = 'Tümünü Göster';
+    allBtn.classList.remove('active');
 
     const container = document.getElementById('articleContainer');
     container.classList.add('fade-out');
 
     setTimeout(() => {
-      // Paragrafları ve [1] yan not referanslarını dönüştür
-      const formattedBody = note.body
-        .split('\n\n')
-        .map(p => `<p>${p.replace(/\[(\d+)\]/g, `<span class="sn-ref" onclick="highlightSidenote($1)">[$1]</span>`)}</p>`)
-        .join('');
-
       container.innerHTML = `
         <div class="article-tag">${note.category}</div>
         <h2 class="article-title">${note.title}</h2>
         <div class="article-date">${note.date}</div>
-        <div class="article-body">${formattedBody}</div>
+        <div class="article-body">${formatBody(note.body || '')}</div>
       `;
-
-      const snList = document.getElementById('sidenotesList');
-      snList.innerHTML = (note.sidenotes || []).map(sn => `
-        <div class="sidenote-card" id="sn-${sn.num}">
-          <strong>Not [${sn.num}]</strong>
-          <div>${sn.text}</div>
-        </div>
-      `).join('') || '<p style="color:var(--muted); font-size:0.85rem;">Bu not için yan not bulunmuyor.</p>';
-
-      if (window.renderMathInElement) {
-        renderMathInElement(document.body, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ]
-        });
-      }
-
+      renderMath(container);
+      renderSidenotesPanel();
       renderSidebar();
       container.classList.remove('fade-out');
-    }, 200);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 180);
   }
 
-  function highlightSidenote(num) {
+  function openSidenote(num) {
     if (layout.classList.contains('hide-sidenotes')) toggleBtn.click();
-    document.querySelectorAll('.sidenote-card').forEach(el => el.classList.remove('highlighted'));
-    const target = document.getElementById(`sn-${num}`);
-    if (target) {
-      target.classList.add('highlighted');
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    activeSidenoteNum = num;
+    showAllSidenotes = false;
+    const allBtn = document.getElementById('toggleAllSidenotes');
+    allBtn.textContent = 'Tümünü Göster';
+    allBtn.classList.remove('active');
+    renderSidenotesPanel();
+  }
+
+  function renderSidenotesPanel() {
+    const snList = document.getElementById('sidenotesList');
+    const note = notesData.find(n => n.id === currentNoteId);
+    const notesArr = note && Array.isArray(note.sidenotes) ? note.sidenotes : [];
+
+    if (!notesArr.length) {
+      snList.innerHTML = '<div class="sidenote-empty">Bu not için yan not bulunmuyor.</div>';
+      return;
     }
+
+    let toShow = [];
+    if (showAllSidenotes) {
+      toShow = notesArr;
+    } else if (activeSidenoteNum !== null) {
+      const found = notesArr.find(s => Number(s.num) === Number(activeSidenoteNum));
+      if (found) toShow = [found];
+    }
+
+    if (!toShow.length) {
+      snList.innerHTML = '<div class="sidenote-empty">Açıklamasını görmek istediğin <strong>[1]</strong>, <strong>[2]</strong> gibi bir yan not numarasına tıkla veya yukarıdaki <strong>Tümünü Göster</strong> butonunu kullan.</div>';
+      return;
+    }
+
+    snList.innerHTML = toShow.map(sn => `
+      <div class="sidenote-card">
+        <strong>Not [${sn.num}]</strong>
+        <div>${sn.text}</div>
+      </div>
+    `).join('');
+    renderMath(snList);
   }
 
   loadNotes();
