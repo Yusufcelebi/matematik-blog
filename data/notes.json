@@ -58,6 +58,30 @@
         "num": 5,
         "text": "Grup olma şartlarından kapalılık veya birleşmelilik özelliklerini sağlamaz."
       }
+    ],
+    "title_en": "Examples of Algebraic Structures",
+    "body_en": "In the previous note [[not-1798735316605|Conditions for Being a Group]], we discussed semi-group, monoid, and group algebraic structures. In this note, we will give concrete mathematical examples for these designations:\nLet's start by considering the $+$ operation. We can see that the structures change depending on the chosen sets.\nIf $G = \\mathbb{R}$ is taken, then the structure $(\\mathbb{R},+)$ is a group. [1]\nIf $G = \\mathbb{Q}$ is taken, then the structure $(\\mathbb{Q},+)$ is a group.\nIf $G = \\mathbb{Z}$ is taken, then the structure $(\\mathbb{Z},+)$ is a monoid. [2]\nIf $G = \\mathbb{Z^{-}}$ is taken, then the structure $(\\mathbb{Z^{-}},+)$ is a semi-group. [3]\nIf $G = \\mathbb{N}$ is taken, then the structure $(\\mathbb{N},+)$ is a monoid.\nNow, let's consider the $\\times$ operation and similarly illustrate it through sets.\nIf $G = \\mathbb{R}$ is taken, then the structure $(\\mathbb{R},\\times)$ is a monoid.\nIf $G = \\mathbb{R^{*}}$ is taken, then the structure $(\\mathbb{R^{*}}, \\times)$ is a group. [4]\nIf $G = \\mathbb{Q^+}$ is taken, then the structure $(\\mathbb{Q^+},\\times)$ is a group.\nIf $G = \\mathbb{Q^-}$ is taken, then the structure $(\\mathbb{Q^-},\\times)$ does not specify an algebraic structure. [5]\nIf $G = \\mathbb{Z^*}$ is taken, then the structure $(\\mathbb{Z^*},\\times)$ is a monoid.\nA question for you; what does the pair $(\\mathbb{N^+},\\times)$ specify as an algebraic structure?\nA question for you; for a subset $A$ of the set $\\mathbb{Z}$, if the pair $(A,\\times)$ specifies a group, interpret $\\mid A \\mid$.",
+    "sidenotes_en": [
+      {
+        "num": 1,
+        "text": "It satisfies all the conditions for being a group."
+      },
+      {
+        "num": 2,
+        "text": "It does not satisfy the inverse element condition among the group conditions."
+      },
+      {
+        "num": 3,
+        "text": "It does not satisfy the identity element and inverse element conditions among the group conditions."
+      },
+      {
+        "num": 4,
+        "text": "The asterisk on the set denotes the removal of the identity element of the set's addition operation from the set."
+      },
+      {
+        "num": 5,
+        "text": "It does not satisfy the closure or associativity properties among the group conditions."
+      }
     ]
   },
   {
