@@ -102,36 +102,79 @@
     .article-body ul, .article-body ol { margin: 0.6rem 0 1.2rem 1.65rem; }
     .article-body li { margin-bottom: 0.4rem; }
 
-    /* Tek Parça Birleşik İspat / Çözüm Barı */
-    .step-group {
+    /* Wolfram|Alpha Stili Tek Kutu Adım Adım İspat / Çözüm */
+    .wa-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 9px;
-      margin: 1.15rem 0 1.35rem 0;
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      margin: 1.25rem 0 1.5rem 0;
       overflow: hidden;
     }
-    .step-group details.step-block {
-      border: none;
+    .wa-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.68rem 1rem;
+      background: var(--surface-2);
       border-bottom: 1px solid var(--border);
-      border-radius: 0;
-      margin: 0;
-      background: transparent;
+      gap: 0.6rem;
+      flex-wrap: wrap;
     }
-    .step-group details.step-block:last-child { border-bottom: none; }
-    details.step-block summary {
-      padding: 0.72rem 1.05rem; cursor: pointer; font-weight: 600; font-size: 0.93rem;
-      color: var(--accent); user-select: none; list-style: none;
+    .wa-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
-    details.step-block summary::-webkit-details-marker { display: none; }
-    details.step-block summary::before { content: "▸ "; margin-right: 0.35rem; }
-    details.step-block[open] summary::before { content: "▾ "; }
-    details.step-block summary:hover { background: rgba(88, 166, 255, 0.06); }
-    details.step-block .step-content {
-      padding: 0.5rem 1.15rem 0.95rem 1.45rem;
-      border-top: 1px dashed var(--border);
-      font-size: 0.97rem;
-      background: rgba(128,128,128,0.03);
+    .wa-counter {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 0.12rem 0.5rem;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+    .wa-actions { display: flex; gap: 0.38rem; flex-wrap: wrap; }
+    .wa-actions button { padding: 0.3rem 0.66rem; font-size: 0.76rem; }
+    .wa-actions button.wa-next-btn {
+      background: var(--accent);
+      color: #071019;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    body.paper .wa-actions button.wa-next-btn { color: #fff; }
+    .wa-actions button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .wa-steps { padding: 0.25rem 1.15rem; }
+    .wa-step {
+      display: none;
+      padding: 0.85rem 0;
+      border-bottom: 1px dashed var(--border);
+      animation: waFadeIn 0.25s ease;
+    }
+    .wa-step.visible { display: block; }
+    .wa-step:last-child { border-bottom: none; }
+    .wa-step-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .wa-step-body { font-size: 0.98rem; line-height: 1.7; }
+    .wa-empty {
+      padding: 0.9rem 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    @keyframes waFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .sn-ref { color: var(--accent); font-weight: 600; font-size: 0.78rem; vertical-align: super; cursor: pointer; padding: 0 3px; }
@@ -154,8 +197,9 @@
       .print-cover { break-after: page; page-break-after: always; padding: 3.5rem 2.5rem; text-align: center; }
       .print-page { break-after: page; page-break-after: always; padding: 1.5rem 2rem; }
       .print-page:last-child { break-after: auto; page-break-after: auto; }
-      .step-group { border: 1px solid #bbb !important; border-left: 4px solid #333 !important; background: #fff !important; }
-      .step-group details.step-block { border-bottom: 1px solid #ddd !important; }
+      .wa-box { border: 1px solid #bbb !important; border-top: 3px solid #333 !important; background: #fff !important; }
+      .wa-actions, .wa-empty { display: none !important; }
+      .wa-step { display: block !important; border-bottom: 1px dashed #ccc !important; }
       .katex { color: #000 !important; }
     }
 
@@ -244,11 +288,16 @@
       noBooks: 'Eşleşen kitap bulunamadı.',
       bookTag: 'Kitap Serisi', chapters: 'bölüm', startReading: 'Okumaya başla →',
       minRead: 'dk okuma',
-      openAll: 'Tüm Adımları Aç', closeAll: 'Adımları Kapat',
       showAllSn: 'Tümünü Göster', onlySelectedSn: 'Sadece Seçili',
       noSn: 'Bu not için yan not yok.',
       snHint: 'Metindeki <strong>[1]</strong>, <strong>[2]</strong> numaralarına tıkla veya <strong>Tümünü Göster</strong>\'i kullan.',
-      snPrefix: 'Not', fallbackBadge: 'TR (çeviri henüz yok)'
+      snPrefix: 'Not', fallbackBadge: 'TR (çeviri henüz yok)',
+      waTitle: 'Adım Adım Çözüm',
+      waNext: 'Sonraki Adım',
+      waAll: 'Tümünü Göster',
+      waReset: 'Gizle',
+      waStepWord: 'adım',
+      waHint: 'Adımları sırayla görmek için "Sonraki Adım" veya tamamı için "Tümünü Göster" butonuna tıkla.'
     },
     en: {
       brand: 'Mathematics & Research Library',
@@ -263,11 +312,16 @@
       noBooks: 'No matching books found.',
       bookTag: 'Book Series', chapters: 'chapters', startReading: 'Start reading →',
       minRead: 'min read',
-      openAll: 'Expand All Steps', closeAll: 'Collapse Steps',
       showAllSn: 'Show All', onlySelectedSn: 'Selected Only',
       noSn: 'No sidenotes for this note.',
       snHint: 'Click <strong>[1]</strong>, <strong>[2]</strong> markers in the text or use <strong>Show All</strong>.',
-      snPrefix: 'Note', fallbackBadge: 'TR (no EN translation yet)'
+      snPrefix: 'Note', fallbackBadge: 'TR (no EN translation yet)',
+      waTitle: 'Step-by-step solution',
+      waNext: 'Next step',
+      waAll: 'Show all steps',
+      waReset: 'Hide',
+      waStepWord: 'steps',
+      waHint: 'Click "Next step" to reveal one by one, or "Show all steps" to see the full proof.'
     }
   };
 
@@ -472,6 +526,38 @@
       .replace(/\[(\d+)\]/g, `<span class="sn-ref" onclick="openSidenote($1)">[$1]</span>`);
   }
 
+  // Wolfram|Alpha Kutu Kontrol Fonksiyonları
+  function waUpdateUI(box) {
+    const steps = box.querySelectorAll('.wa-step');
+    const shown = box.querySelectorAll('.wa-step.visible').length;
+    const total = steps.length;
+    box.querySelector('.wa-counter').textContent = `${shown} / ${total} ${t('waStepWord')}`;
+    const emptyMsg = box.querySelector('.wa-empty');
+    if (emptyMsg) emptyMsg.style.display = shown === 0 ? 'block' : 'none';
+    const nextBtn = box.querySelector('.wa-next-btn');
+    if (nextBtn) nextBtn.disabled = shown >= total;
+  }
+  function waNextStep(btn) {
+    const box = btn.closest('.wa-box');
+    const next = box.querySelector('.wa-step:not(.visible)');
+    if (next) {
+      next.classList.add('visible');
+      renderMath(next);
+    }
+    waUpdateUI(box);
+  }
+  function waShowAll(btn) {
+    const box = btn.closest('.wa-box');
+    box.querySelectorAll('.wa-step').forEach(s => s.classList.add('visible'));
+    renderMath(box);
+    waUpdateUI(box);
+  }
+  function waReset(btn) {
+    const box = btn.closest('.wa-box');
+    box.querySelectorAll('.wa-step').forEach(s => s.classList.remove('visible'));
+    waUpdateUI(box);
+  }
+
   function formatBody(rawText) {
     let text = rawText || '';
     text = text.replace(/\\begin\{itemize\}([\s\S]*?)\\end\{itemize\}/g, (_, inner) =>
@@ -481,11 +567,11 @@
       `\n\n<ol>${inner.split('\\item').map(s => s.trim()).filter(Boolean).map(i => `<li>${processInline(i)}</li>`).join('')}</ol>\n\n`
     );
 
-    // Adım bloklarını geçici placeholder ile çıkarıp ardışık olanları tek birleşik .step-group içinde topla
+    // Adımları placeholder olarak çıkar
     const stepTokens = [];
     text = text.replace(/:::([^\n]+)\n([\s\S]*?):::/g, (_, title, content) => {
       const idx = stepTokens.length;
-      stepTokens.push(`<details class="step-block"><summary>${processInline(title.trim())}</summary><div class="step-content">${processInline(content.trim()).replace(/\n/g, '<br>')}</div></details>`);
+      stepTokens.push({ title: processInline(title.trim()), content: processInline(content.trim()).replace(/\n/g, '<br>') });
       return `\n\n__STEP_${idx}__\n\n`;
     });
 
@@ -494,10 +580,35 @@
     let stepBuffer = [];
 
     function flushSteps() {
-      if (stepBuffer.length) {
-        out.push(`<div class="step-group">${stepBuffer.join('')}</div>`);
-        stepBuffer = [];
-      }
+      if (!stepBuffer.length) return;
+      const total = stepBuffer.length;
+      const stepsHtml = stepBuffer.map(st => `
+        <div class="wa-step">
+          <div class="wa-step-label">${st.title}</div>
+          <div class="wa-step-body">${st.content}</div>
+        </div>
+      `).join('');
+
+      out.push(`
+        <div class="wa-box">
+          <div class="wa-header">
+            <div class="wa-title">
+              <span>${t('waTitle')}</span>
+              <span class="wa-counter">0 / ${total} ${t('waStepWord')}</span>
+            </div>
+            <div class="wa-actions">
+              <button class="wa-next-btn" onclick="waNextStep(this)">${t('waNext')}</button>
+              <button onclick="waShowAll(this)">${t('waAll')}</button>
+              <button onclick="waReset(this)">${t('waReset')}</button>
+            </div>
+          </div>
+          <div class="wa-steps">
+            <div class="wa-empty">${t('waHint')}</div>
+            ${stepsHtml}
+          </div>
+        </div>
+      `);
+      stepBuffer = [];
     }
 
     blocks.forEach(tr => {
@@ -525,14 +636,6 @@
     selectNote(id);
   }
 
-  function toggleAllProofSteps() {
-    const blocks = document.querySelectorAll('#articleContainer details.step-block');
-    const anyClosed = Array.from(blocks).some(b => !b.open);
-    blocks.forEach(b => b.open = anyClosed);
-    const btn = document.getElementById('proofToggleBtn');
-    if (btn) btn.textContent = anyClosed ? t('closeAll') : t('openAll');
-  }
-
   function selectNote(id) {
     const rawNote = notesData.find(n => n.id === id);
     if (!rawNote) return;
@@ -545,7 +648,6 @@
     const loc = getLocalizedNote(rawNote);
     const words = (loc.body || '').trim().split(/\s+/).filter(Boolean).length;
     const mins = Math.max(1, Math.round(words / 180));
-    const hasSteps = /:::[^\n]+\n[\s\S]*?:::/.test(loc.body || '');
 
     const container = document.getElementById('articleContainer');
     container.classList.add('fade-out');
@@ -559,7 +661,6 @@
         <div class="article-meta-bar">
           <span>${rawNote.date || ''}</span>
           <span>~${mins} ${t('minRead')}</span>
-          ${hasSteps ? `<button id="proofToggleBtn" onclick="toggleAllProofSteps()">${t('openAll')}</button>` : ''}
         </div>
         <div class="article-body">${formatBody(loc.body || '')}</div>
       `;
@@ -597,7 +698,6 @@
     renderMath(snList);
   }
 
-  // Temiz, Sıralı, Karışmayan PDF Çıktısı
   function exportPDF(mode) {
     document.getElementById('pdfDropdown').classList.remove('open');
     const printArea = document.getElementById('printArea');
@@ -605,7 +705,6 @@
 
     const books = getBooksMap();
     let sections = [];
-
     if (mode === 'page') {
       const n = notesData.find(x => x.id === currentNoteId);
       if (n) sections.push({ title: n.category, items: [n], cover: false });
@@ -631,12 +730,11 @@
       }
       sec.items.forEach((n, idx) => {
         const loc = getLocalizedNote(n);
-        const bodyHtml = formatBody(loc.body || '').replace(/<details class="step-block"/g, '<details class="step-block" open');
         htmlParts.push(`
           <div class="print-page">
             <div style="font-size:0.78rem; color:#555; text-transform:uppercase; margin-bottom:0.2rem;">${sec.title} · ${idx + 1}</div>
             <h1 style="font-size:1.85rem; margin-bottom:0.7rem;">${loc.title}</h1>
-            <div style="line-height:1.7;">${bodyHtml}</div>
+            <div style="line-height:1.7;">${formatBody(loc.body || '')}</div>
             ${(loc.sidenotes && loc.sidenotes.length) ? `<hr style="margin:1.25rem 0; border:none; border-top:1px solid #ccc;"><h4 style="margin-bottom:0.45rem;">${t('sidenotes')}</h4>${loc.sidenotes.map(s => `<p style="font-size:0.88rem; margin-bottom:0.3rem;"><strong>[${s.num}]</strong> ${s.text}</p>`).join('')}` : ''}
           </div>
         `);
