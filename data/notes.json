@@ -4,8 +4,13 @@
     "title": "Diferansiyel Denklemlere Giriş",
     "category": "Diferansiyel Denklemler",
     "date": "2026-12-31",
-    "body": "$\\frac{df}{dx}$ bir türev sembolüdür. ifadede bulunan $d$ değişim analizinde bulunan diferansiyel kavramını belirtirken $f$ ise $x$'e bağlı türevi alınacak olan fonksiyondur.",
-    "sidenotes": []
+    "body": "$\\frac{df}{dx}$ bir türev sembolüdür. ifadede bulunan $d$ değişim analizinde bulunan diferansiyel kavramını belirtirken $f$ ise $x$'e bağlı türevi alınacak olan fonksiyondur. [1]",
+    "sidenotes": [
+      {
+        "num": 1,
+        "text": "$dx$ ifadesi okunuş olarak $x$'e göre diferansiyel anlamına gelir."
+      }
+    ]
   },
   {
     "id": "not-1798742764016",
