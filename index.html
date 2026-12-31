@@ -9,52 +9,37 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <style>
     :root {
-      --bg: #0c0f14;
-      --surface: #141921;
-      --surface-2: #1c232e;
-      --text: #e8ecf2;
-      --muted: #8b95a5;
-      --accent: #58a6ff;
-      --border: #252d3a;
-      --sidenote-bg: #171d27;
+      --bg: #0c0f14; --surface: #141921; --surface-2: #1c232e;
+      --text: #e8ecf2; --muted: #8b95a5; --accent: #58a6ff;
+      --border: #252d3a; --sidenote-bg: #171d27;
     }
     body.paper {
-      --bg: #f6f1e7;
-      --surface: #efe7d8;
-      --surface-2: #e6dcc8;
-      --text: #22201d;
-      --muted: #655e53;
-      --accent: #1d5fa7;
-      --border: #d5c9b3;
-      --sidenote-bg: #f2ebde;
+      --bg: #f6f1e7; --surface: #efe7d8; --surface-2: #e6dcc8;
+      --text: #22201d; --muted: #655e53; --accent: #1d5fa7;
+      --border: #d5c9b3; --sidenote-bg: #f2ebde;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; transition: background 0.3s ease, color 0.3s ease; }
 
-    /* Okuma ilerleme çubuğu */
-    #readProgress {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
-      background: var(--accent); z-index: 300; transition: width 0.1s linear;
-    }
+    #readProgress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent); z-index: 300; transition: width 0.1s linear; }
 
-    /* Üst Bar */
     header {
       height: 58px; display: flex; justify-content: space-between; align-items: center;
       padding: 0 1.4rem; border-bottom: 1px solid var(--border);
-      background: rgba(12, 15, 20, 0.8); backdrop-filter: blur(12px);
-      position: sticky; top: 0; z-index: 200; gap: 0.75rem;
+      background: rgba(12, 15, 20, 0.85); backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 200; gap: 0.65rem;
     }
-    body.paper header { background: rgba(246, 241, 231, 0.9); }
-    .brand { font-weight: 700; font-size: 0.96rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
-    .controls { display: flex; gap: 0.45rem; align-items: center; flex-wrap: nowrap; }
+    body.paper header { background: rgba(246, 241, 231, 0.92); }
+    .brand { font-weight: 700; font-size: 0.96rem; cursor: pointer; white-space: nowrap; }
+    .controls { display: flex; gap: 0.4rem; align-items: center; flex-wrap: nowrap; }
     button {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      padding: 0.4rem 0.78rem; border-radius: 7px; cursor: pointer; font-size: 0.8rem;
+      padding: 0.38rem 0.72rem; border-radius: 7px; cursor: pointer; font-size: 0.8rem;
       font-weight: 500; transition: all 0.2s ease; white-space: nowrap;
     }
     button:hover, button.active { border-color: var(--accent); color: var(--accent); }
+    .lang-toggle { font-weight: 700; letter-spacing: 0.4px; }
 
-    /* PDF Açılır Menü */
     .dropdown { position: relative; }
     .dropdown-menu {
       position: absolute; right: 0; top: 115%; min-width: 195px;
@@ -65,51 +50,23 @@
     .dropdown-menu button { width: 100%; text-align: left; border: none; background: transparent; padding: 0.5rem 0.7rem; }
     .dropdown-menu button:hover { background: var(--surface-2); color: var(--accent); }
 
-    /* 1. Karşılama / Vitrin Görünümü */
-    #homeView {
-      position: relative; min-height: calc(100vh - 58px);
-      display: flex; flex-direction: column; justify-content: space-between;
-      overflow: hidden;
-    }
-    #mathCanvas {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      z-index: 0; pointer-events: none; opacity: 0.55;
-    }
-    .hero {
-      position: relative; z-index: 1; text-align: center;
-      padding: 4.5rem 1.5rem 2rem 1.5rem; max-width: 780px; margin: 0 auto;
-    }
+    /* Karşılama / Vitrin */
+    #homeView { position: relative; min-height: calc(100vh - 58px); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    #mathCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.55; }
+    .hero { position: relative; z-index: 1; text-align: center; padding: 4.5rem 1.5rem 2rem 1.5rem; max-width: 780px; margin: 0 auto; }
     .hero h1 { font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 1rem; }
     .hero p { font-size: 1.05rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.8rem; }
-    .search-box {
-      max-width: 480px; margin: 0 auto; display: flex; gap: 0.5rem;
-    }
-    .search-box input {
-      flex: 1; background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 0.72rem 1rem; border-radius: 99px; font-size: 0.92rem; outline: none;
-    }
+    .search-box { max-width: 480px; margin: 0 auto; display: flex; }
+    .search-box input { flex: 1; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 0.72rem 1rem; border-radius: 99px; font-size: 0.92rem; outline: none; }
     .search-box input:focus { border-color: var(--accent); }
 
-    /* Kayan Kitaplık */
-    .shelf-section {
-      position: relative; z-index: 1; padding: 1.5rem 0 2.8rem 0;
-      background: linear-gradient(to top, var(--bg) 60%, transparent);
-    }
-    .shelf-head {
-      display: flex; justify-content: space-between; align-items: center;
-      max-width: 1200px; margin: 0 auto 1rem auto; padding: 0 1.5rem;
-    }
+    .shelf-section { position: relative; z-index: 1; padding: 1.5rem 0 2.8rem 0; background: linear-gradient(to top, var(--bg) 60%, transparent); }
+    .shelf-head { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto 1rem auto; padding: 0 1.5rem; }
     .shelf-head h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
     .shelf-track-wrap { overflow: hidden; width: 100%; padding: 0.4rem 0; }
-    .shelf-track {
-      display: flex; gap: 1.1rem; width: max-content; padding: 0 1.5rem;
-      animation: scrollShelf 34s linear infinite;
-    }
+    .shelf-track { display: flex; gap: 1.1rem; width: max-content; padding: 0 1.5rem; animation: scrollShelf 34s linear infinite; }
     .shelf-track.paused, .shelf-track:hover { animation-play-state: paused; }
-    @keyframes scrollShelf {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+    @keyframes scrollShelf { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     .book-card {
       width: 225px; min-height: 250px; background: var(--surface);
       border: 1px solid var(--border); border-left: 6px solid var(--accent);
@@ -122,88 +79,83 @@
     .book-title { font-size: 1.2rem; font-weight: 700; line-height: 1.3; margin: 0.5rem 0; }
     .book-meta { font-size: 0.78rem; color: var(--muted); }
 
-    /* 2. Okuma Görünümü */
+    /* Okuma Ekranı */
     #readerView { display: none; }
-    .layout {
-      display: grid; grid-template-columns: 265px 1fr 305px;
-      min-height: calc(100vh - 58px);
-      transition: grid-template-columns 0.3s ease;
-    }
+    .layout { display: grid; grid-template-columns: 265px 1fr 305px; min-height: calc(100vh - 58px); transition: grid-template-columns 0.3s ease; }
     .layout.hide-sidenotes { grid-template-columns: 265px 1fr 0px; }
 
-    aside.sidebar {
-      border-right: 1px solid var(--border); padding: 1rem 0.85rem;
-      background: var(--surface); overflow-y: auto;
-    }
+    aside.sidebar { border-right: 1px solid var(--border); padding: 1rem 0.85rem; background: var(--surface); overflow-y: auto; }
     .sidebar-book-title { font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 0.7rem; padding: 0 0.4rem; }
-    .note-item {
-      padding: 0.6rem 0.75rem; border-radius: 7px; cursor: pointer;
-      margin-bottom: 0.3rem; border: 1px solid transparent; transition: all 0.2s ease;
-    }
+    .note-item { padding: 0.6rem 0.75rem; border-radius: 7px; cursor: pointer; margin-bottom: 0.3rem; border: 1px solid transparent; transition: all 0.2s ease; }
     .note-item:hover { background: rgba(128,128,128,0.08); }
     .note-item.active { background: rgba(88, 166, 255, 0.13); border-color: rgba(88, 166, 255, 0.35); }
     .note-item .title { font-size: 0.9rem; font-weight: 500; }
     .note-item .meta { font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; }
 
-    main.content {
-      padding: 2.6rem 3.2rem; max-width: 820px; margin: 0 auto; width: 100%;
-      line-height: 1.78; transition: opacity 0.22s ease, transform 0.22s ease;
-    }
+    main.content { padding: 2.6rem 3.2rem; max-width: 820px; margin: 0 auto; width: 100%; line-height: 1.78; transition: opacity 0.22s ease, transform 0.22s ease; }
     main.content.fade-out { opacity: 0; transform: translateY(8px); }
-    .article-tag { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 0.35rem; }
+    .article-tag { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.5rem; }
+    .fallback-badge { font-size: 0.66rem; background: rgba(139,149,165,0.2); color: var(--muted); padding: 0.12rem 0.45rem; border-radius: 4px; text-transform: none; letter-spacing: 0; }
     .article-title { font-size: 2.15rem; line-height: 1.22; margin-bottom: 0.45rem; }
-    .article-meta-bar {
-      display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
-      font-size: 0.82rem; color: var(--muted); margin-bottom: 1.8rem;
-    }
+    .article-meta-bar { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); margin-bottom: 1.8rem; }
     .article-body p { margin-bottom: 1.15rem; font-size: 1.03rem; }
     .article-body ul, .article-body ol { margin: 0.6rem 0 1.2rem 1.65rem; }
     .article-body li { margin-bottom: 0.4rem; }
 
-    /* Adım Adım / Tekte İspat */
-    .proof-toolbar { display: flex; justify-content: flex-end; margin-bottom: 0.6rem; }
-    details.step-block {
-      background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-      border-radius: 8px; margin: 0.85rem 0 1.1rem 0; overflow: hidden;
+    /* Tek Parça Birleşik İspat / Çözüm Barı */
+    .step-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 9px;
+      margin: 1.15rem 0 1.35rem 0;
+      overflow: hidden;
     }
+    .step-group details.step-block {
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      margin: 0;
+      background: transparent;
+    }
+    .step-group details.step-block:last-child { border-bottom: none; }
     details.step-block summary {
-      padding: 0.72rem 1rem; cursor: pointer; font-weight: 600; font-size: 0.93rem;
+      padding: 0.72rem 1.05rem; cursor: pointer; font-weight: 600; font-size: 0.93rem;
       color: var(--accent); user-select: none; list-style: none;
     }
     details.step-block summary::-webkit-details-marker { display: none; }
     details.step-block summary::before { content: "▸ "; margin-right: 0.35rem; }
     details.step-block[open] summary::before { content: "▾ "; }
+    details.step-block summary:hover { background: rgba(88, 166, 255, 0.06); }
     details.step-block .step-content {
-      padding: 0.45rem 1.05rem 0.9rem 1.05rem; border-top: 1px solid var(--border);
+      padding: 0.5rem 1.15rem 0.95rem 1.45rem;
+      border-top: 1px dashed var(--border);
       font-size: 0.97rem;
+      background: rgba(128,128,128,0.03);
     }
 
     .sn-ref { color: var(--accent); font-weight: 600; font-size: 0.78rem; vertical-align: super; cursor: pointer; padding: 0 3px; }
     .note-link { color: var(--accent); border-bottom: 1px dashed rgba(88,166,255,0.6); cursor: pointer; text-decoration: none; padding: 0 2px; }
 
-    aside.sidenotes {
-      border-left: 1px solid var(--border); padding: 1.35rem 1.1rem;
-      background: var(--sidenote-bg); overflow-y: auto;
-    }
+    aside.sidenotes { border-left: 1px solid var(--border); padding: 1.35rem 1.1rem; background: var(--sidenote-bg); overflow-y: auto; }
     .layout.hide-sidenotes aside.sidenotes { opacity: 0; padding: 0; border-left: none; overflow: hidden; }
     .sidenotes-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
     .sidenotes-head h3 { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
-    .sidenote-card {
-      background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-      padding: 0.85rem 0.95rem; border-radius: 6px; margin-bottom: 0.75rem; font-size: 0.88rem;
-    }
+    .sidenote-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 0.85rem 0.95rem; border-radius: 6px; margin-bottom: 0.75rem; font-size: 0.88rem; }
     .sidenote-card strong { color: var(--accent); display: block; margin-bottom: 0.25rem; font-size: 0.8rem; }
     .sidenote-empty { font-size: 0.83rem; color: var(--muted); padding: 0.8rem; border: 1px dashed var(--border); border-radius: 6px; line-height: 1.55; }
 
-    /* PDF Yazdırma Konteyneri */
+    /* Temiz PDF Yazdırma */
     #printArea { display: none; }
     @media print {
       header, #readProgress, #homeView, #readerView { display: none !important; }
-      body { background: #fff !important; color: #111 !important; }
-      #printArea { display: block !important; padding: 1.5rem 2rem; }
-      .print-page { page-break-after: always; }
-      .print-page:last-child { page-break-after: auto; }
-      details.step-block { border: 1px solid #ccc; border-left: 3px solid #333; background: #fff; }
+      body { background: #fff !important; color: #111 !important; overflow: visible !important; height: auto !important; }
+      #printArea { display: block !important; padding: 0; }
+      .print-cover { break-after: page; page-break-after: always; padding: 3.5rem 2.5rem; text-align: center; }
+      .print-page { break-after: page; page-break-after: always; padding: 1.5rem 2rem; }
+      .print-page:last-child { break-after: auto; page-break-after: auto; }
+      .step-group { border: 1px solid #bbb !important; border-left: 4px solid #333 !important; background: #fff !important; }
+      .step-group details.step-block { border-bottom: 1px solid #ddd !important; }
       .katex { color: #000 !important; }
     }
 
@@ -221,36 +173,35 @@
 <div id="readProgress"></div>
 
 <header>
-  <div class="brand" onclick="goHome()">Matematik & Araştırma Kütüphanesi</div>
+  <div class="brand" id="uiBrand" onclick="goHome()">Matematik & Araştırma Kütüphanesi</div>
   <div class="controls">
     <button id="btnHome" class="hidden" onclick="goHome()">← Kitaplık</button>
+    <button id="langBtn" class="lang-toggle" onclick="toggleLang()">EN</button>
     <button id="toggleTheme" onclick="toggleTheme()">Kağıt Modu</button>
     <button id="toggleSidenotes" class="hidden active" onclick="toggleSidenotes()">Yan Notlar</button>
     <div class="dropdown hidden" id="pdfDropdown">
-      <button onclick="document.getElementById('pdfDropdown').classList.toggle('open')">İndir (PDF) ▾</button>
+      <button id="pdfMenuBtn" onclick="document.getElementById('pdfDropdown').classList.toggle('open')">İndir (PDF) ▾</button>
       <div class="dropdown-menu">
-        <button onclick="exportPDF('page')">Bu Sayfayı İndir</button>
-        <button onclick="exportPDF('topic')">Bu Konuyu İndir</button>
-        <button onclick="exportPDF('book')">Tüm Kitabı İndir</button>
+        <button id="pdfPageBtn" onclick="exportPDF('page')">Bu Sayfayı İndir</button>
+        <button id="pdfTopicBtn" onclick="exportPDF('topic')">Bu Konuyu İndir</button>
+        <button id="pdfBookBtn" onclick="exportPDF('book')">Tüm Kitabı İndir</button>
       </div>
     </div>
   </div>
 </header>
 
-<!-- 1. VİTRİN / KARŞILAMA -->
 <section id="homeView">
   <canvas id="mathCanvas"></canvas>
   <div class="hero">
-    <h1>Düşünceler, İspatlar ve<br>Yaşayan Ders Notları</h1>
-    <p>Soyut cebirden diferansiyel geometriye; adım adım açılan ispatlar, etkileşimli yan notlar ve indirilebilir kitap serileri.</p>
+    <h1 id="uiHeroTitle">Düşünceler, İspatlar ve<br>Yaşayan Ders Notları</h1>
+    <p id="uiHeroSub">Soyut cebirden diferansiyel geometriye; adım adım açılan ispatlar, etkileşimli yan notlar ve indirilebilir kitap serileri.</p>
     <div class="search-box">
       <input type="text" id="homeSearch" placeholder="Kitap veya not ara..." oninput="renderShelf()">
     </div>
   </div>
-
   <div class="shelf-section">
     <div class="shelf-head">
-      <h2>Kitaplık</h2>
+      <h2 id="uiShelfTitle">Kitaplık</h2>
       <button id="pauseShelfBtn" onclick="toggleShelfPause()">Kaymayı Durdur</button>
     </div>
     <div class="shelf-track-wrap">
@@ -259,7 +210,6 @@
   </div>
 </section>
 
-<!-- 2. OKUMA EKRANI -->
 <section id="readerView">
   <div class="layout" id="layout">
     <aside class="sidebar">
@@ -269,7 +219,7 @@
     <main class="content" id="articleContainer"></main>
     <aside class="sidenotes">
       <div class="sidenotes-head">
-        <h3>Yan Notlar</h3>
+        <h3 id="uiSidenotesTitle">Yan Notlar</h3>
         <button id="toggleAllSidenotes" onclick="toggleShowAllSidenotes()">Tümünü Göster</button>
       </div>
       <div id="sidenotesList"></div>
@@ -277,10 +227,51 @@
   </div>
 </section>
 
-<!-- 3. PDF YAZDIRMA ALANI -->
 <div id="printArea"></div>
 
 <script>
+  const I18N = {
+    tr: {
+      brand: 'Matematik & Araştırma Kütüphanesi',
+      backShelf: '← Kitaplık',
+      paper: 'Kağıt Modu', dark: 'Karanlık Mod',
+      sidenotes: 'Yan Notlar',
+      pdf: 'İndir (PDF) ▾', pdfPage: 'Bu Sayfayı İndir', pdfTopic: 'Bu Konuyu İndir', pdfBook: 'Tüm Kitabı İndir',
+      heroTitle: 'Düşünceler, İspatlar ve<br>Yaşayan Ders Notları',
+      heroSub: 'Soyut cebirden diferansiyel geometriye; adım adım açılan ispatlar, etkileşimli yan notlar ve indirilebilir kitap serileri.',
+      searchPh: 'Kitap veya not ara...',
+      shelf: 'Kitaplık', pause: 'Kaymayı Durdur', resume: 'Kaymayı Başlat',
+      noBooks: 'Eşleşen kitap bulunamadı.',
+      bookTag: 'Kitap Serisi', chapters: 'bölüm', startReading: 'Okumaya başla →',
+      minRead: 'dk okuma',
+      openAll: 'Tüm Adımları Aç', closeAll: 'Adımları Kapat',
+      showAllSn: 'Tümünü Göster', onlySelectedSn: 'Sadece Seçili',
+      noSn: 'Bu not için yan not yok.',
+      snHint: 'Metindeki <strong>[1]</strong>, <strong>[2]</strong> numaralarına tıkla veya <strong>Tümünü Göster</strong>\'i kullan.',
+      snPrefix: 'Not', fallbackBadge: 'TR (çeviri henüz yok)'
+    },
+    en: {
+      brand: 'Mathematics & Research Library',
+      backShelf: '← Library',
+      paper: 'Paper Mode', dark: 'Dark Mode',
+      sidenotes: 'Sidenotes',
+      pdf: 'Export (PDF) ▾', pdfPage: 'Download This Page', pdfTopic: 'Download This Book', pdfBook: 'Download Full Library',
+      heroTitle: 'Thoughts, Proofs and<br>Living Lecture Notes',
+      heroSub: 'From abstract algebra to differential geometry; step-by-step proofs, interactive sidenotes, and downloadable books.',
+      searchPh: 'Search books or notes...',
+      shelf: 'Bookshelf', pause: 'Pause Scroll', resume: 'Resume Scroll',
+      noBooks: 'No matching books found.',
+      bookTag: 'Book Series', chapters: 'chapters', startReading: 'Start reading →',
+      minRead: 'min read',
+      openAll: 'Expand All Steps', closeAll: 'Collapse Steps',
+      showAllSn: 'Show All', onlySelectedSn: 'Selected Only',
+      noSn: 'No sidenotes for this note.',
+      snHint: 'Click <strong>[1]</strong>, <strong>[2]</strong> markers in the text or use <strong>Show All</strong>.',
+      snPrefix: 'Note', fallbackBadge: 'TR (no EN translation yet)'
+    }
+  };
+
+  let lang = localStorage.getItem('site_lang') || 'tr';
   let notesData = [];
   let booksOrder = {};
   let currentBook = null;
@@ -289,54 +280,91 @@
   let showAllSidenotes = false;
   let shelfPaused = false;
 
-  // --- Doğa & Matematik Temalı Hareketli Arka Plan ---
+  function t(key) { return I18N[lang][key] || key; }
+
+  function applyI18n() {
+    document.getElementById('uiBrand').textContent = t('brand');
+    document.getElementById('btnHome').textContent = t('backShelf');
+    document.getElementById('langBtn').textContent = lang === 'tr' ? 'EN' : 'TR';
+    document.getElementById('toggleTheme').textContent = document.body.classList.contains('paper') ? t('dark') : t('paper');
+    document.getElementById('toggleSidenotes').textContent = t('sidenotes');
+    document.getElementById('pdfMenuBtn').textContent = t('pdf');
+    document.getElementById('pdfPageBtn').textContent = t('pdfPage');
+    document.getElementById('pdfTopicBtn').textContent = t('pdfTopic');
+    document.getElementById('pdfBookBtn').textContent = t('pdfBook');
+    document.getElementById('uiHeroTitle').innerHTML = t('heroTitle');
+    document.getElementById('uiHeroSub').textContent = t('heroSub');
+    document.getElementById('homeSearch').placeholder = t('searchPh');
+    document.getElementById('uiShelfTitle').textContent = t('shelf');
+    document.getElementById('pauseShelfBtn').textContent = shelfPaused ? t('resume') : t('pause');
+    document.getElementById('uiSidenotesTitle').textContent = t('sidenotes');
+    document.getElementById('toggleAllSidenotes').textContent = showAllSidenotes ? t('onlySelectedSn') : t('showAllSn');
+    renderShelf();
+    if (currentBook) renderSidebar(getBooksMap()[currentBook] || []);
+    if (currentNoteId) selectNote(currentNoteId);
+  }
+
+  function toggleLang() {
+    lang = lang === 'tr' ? 'en' : 'tr';
+    localStorage.setItem('site_lang', lang);
+    applyI18n();
+  }
+
+  function getLocalizedNote(n) {
+    if (lang === 'en') {
+      const hasEn = Boolean((n.body_en && n.body_en.trim()) || (n.title_en && n.title_en.trim()));
+      return {
+        title: (n.title_en && n.title_en.trim()) ? n.title_en : n.title,
+        body: (n.body_en && n.body_en.trim()) ? n.body_en : n.body,
+        sidenotes: (Array.isArray(n.sidenotes_en) && n.sidenotes_en.length) ? n.sidenotes_en : (n.sidenotes || []),
+        isFallback: !hasEn
+      };
+    }
+    return { title: n.title, body: n.body, sidenotes: n.sidenotes || [], isFallback: false };
+  }
+
   function initCanvas() {
     const canvas = document.getElementById('mathCanvas');
     const ctx = canvas.getContext('2d');
-    let w, h, t = 0;
+    let w, h, tick = 0;
     function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
     window.addEventListener('resize', resize); resize();
-
     function draw() {
       ctx.clearRect(0, 0, w, h);
       const isPaper = document.body.classList.contains('paper');
       ctx.strokeStyle = isPaper ? 'rgba(29, 95, 167, 0.14)' : 'rgba(88, 166, 255, 0.13)';
       ctx.lineWidth = 1.1;
-
       for (let i = 0; i < 6; i++) {
         ctx.beginPath();
         for (let x = 0; x <= w; x += 24) {
-          const y = h * 0.45 + Math.sin(x * 0.004 + t * 0.6 + i * 0.7) * (45 + i * 18) + Math.cos(x * 0.002 - t * 0.4) * 28;
+          const y = h * 0.45 + Math.sin(x * 0.004 + tick * 0.6 + i * 0.7) * (45 + i * 18) + Math.cos(x * 0.002 - tick * 0.4) * 28;
           if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.stroke();
       }
-      // Altın oran spirali ipucu
       ctx.beginPath();
       const cx = w * 0.5, cy = h * 0.42;
       for (let a = 0; a < 22; a += 0.12) {
         const r = Math.exp(0.16 * a) * 3.5;
-        const x = cx + Math.cos(a + t * 0.15) * r;
-        const y = cy + Math.sin(a + t * 0.15) * r;
+        const x = cx + Math.cos(a + tick * 0.15) * r;
+        const y = cy + Math.sin(a + tick * 0.15) * r;
         if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
-      t += 0.012;
+      tick += 0.012;
       requestAnimationFrame(draw);
     }
     draw();
   }
 
-  // --- Okuma İlerleme Çubuğu ---
   window.addEventListener('scroll', () => {
     const h = document.documentElement;
-    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
-    document.getElementById('readProgress').style.width = Math.min(100, Math.max(0, pct)) + '%';
+    document.getElementById('readProgress').style.width = Math.min(100, Math.max(0, (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100)) + '%';
   });
 
   function toggleTheme() {
-    const p = document.body.classList.toggle('paper');
-    document.getElementById('toggleTheme').textContent = p ? 'Karanlık Mod' : 'Kağıt Modu';
+    document.body.classList.toggle('paper');
+    document.getElementById('toggleTheme').textContent = document.body.classList.contains('paper') ? t('dark') : t('paper');
   }
   function toggleSidenotes() {
     const hidden = document.getElementById('layout').classList.toggle('hide-sidenotes');
@@ -345,9 +373,8 @@
   function toggleShelfPause() {
     shelfPaused = !shelfPaused;
     document.getElementById('shelfTrack').classList.toggle('paused', shelfPaused);
-    document.getElementById('pauseShelfBtn').textContent = shelfPaused ? 'Kaymayı Başlat' : 'Kaymayı Durdur';
+    document.getElementById('pauseShelfBtn').textContent = shelfPaused ? t('resume') : t('pause');
   }
-
   function goHome() {
     document.getElementById('homeView').style.display = 'flex';
     document.getElementById('readerView').style.display = 'none';
@@ -356,15 +383,9 @@
   }
 
   async function loadData() {
-    try {
-      const r1 = await fetch('data/notes.json?t=' + Date.now());
-      notesData = r1.ok ? await r1.json() : [];
-    } catch { notesData = []; }
-    try {
-      const r2 = await fetch('data/books.json?t=' + Date.now());
-      booksOrder = r2.ok ? await r2.json() : {};
-    } catch { booksOrder = {}; }
-    renderShelf();
+    try { const r1 = await fetch('data/notes.json?t=' + Date.now()); notesData = r1.ok ? await r1.json() : []; } catch { notesData = []; }
+    try { const r2 = await fetch('data/books.json?t=' + Date.now()); booksOrder = r2.ok ? await r2.json() : {}; } catch { booksOrder = {}; }
+    applyI18n();
   }
 
   function getBooksMap() {
@@ -374,7 +395,6 @@
       if (!map[cat]) map[cat] = [];
       map[cat].push(n);
     });
-    // books.json özel sıralamasını uygula
     Object.keys(map).forEach(cat => {
       const order = booksOrder[cat];
       if (Array.isArray(order) && order.length) {
@@ -392,33 +412,24 @@
     const books = getBooksMap();
     const track = document.getElementById('shelfTrack');
     const entries = Object.entries(books).filter(([cat, items]) =>
-      !q || cat.toLowerCase().includes(q) || items.some(n => (n.title || '').toLowerCase().includes(q))
+      !q || cat.toLowerCase().includes(q) || items.some(n => (n.title || '').toLowerCase().includes(q) || (n.title_en || '').toLowerCase().includes(q))
     );
-
     if (!entries.length) {
       track.style.animation = 'none';
-      track.innerHTML = '<div style="color:var(--muted); padding:1rem;">Eşleşen kitap bulunamadı.</div>';
+      track.innerHTML = `<div style="color:var(--muted); padding:1rem;">${t('noBooks')}</div>`;
       return;
     }
-
     const cardsHtml = entries.map(([cat, items]) => `
       <div class="book-card" onclick='openBook(${JSON.stringify(cat)})'>
         <div>
-          <div class="book-tag">Kitap Serisi</div>
+          <div class="book-tag">${t('bookTag')}</div>
           <div class="book-title">${cat}</div>
         </div>
-        <div class="book-meta">${items.length} bölüm · Okumaya başla →</div>
+        <div class="book-meta">${items.length} ${t('chapters')} · ${t('startReading')}</div>
       </div>
     `).join('');
-
-    // Kesintisiz akış için yeterince varsa 2 kez tekrarla
-    if (entries.length >= 2 && !q) {
-      track.style.animation = '';
-      track.innerHTML = cardsHtml + cardsHtml;
-    } else {
-      track.style.animation = 'none';
-      track.innerHTML = cardsHtml;
-    }
+    if (entries.length >= 2 && !q) { track.style.animation = ''; track.innerHTML = cardsHtml + cardsHtml; }
+    else { track.style.animation = 'none'; track.innerHTML = cardsHtml; }
   }
 
   function openBook(bookName) {
@@ -427,19 +438,19 @@
     document.getElementById('readerView').style.display = 'block';
     ['btnHome', 'toggleSidenotes', 'pdfDropdown'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     document.getElementById('sidebarBookTitle').textContent = bookName;
-
     const items = getBooksMap()[bookName] || [];
     renderSidebar(items);
     if (items.length) selectNote(items[0].id);
   }
 
   function renderSidebar(items) {
-    document.getElementById('noteList').innerHTML = items.map((n, i) => `
-      <div class="note-item ${n.id === currentNoteId ? 'active' : ''}" onclick="selectNote('${n.id}')">
-        <div class="title">${i + 1}. ${n.title}</div>
+    document.getElementById('noteList').innerHTML = items.map((n, i) => {
+      const loc = getLocalizedNote(n);
+      return `<div class="note-item ${n.id === currentNoteId ? 'active' : ''}" onclick="selectNote('${n.id}')">
+        <div class="title">${i + 1}. ${loc.title}</div>
         <div class="meta">${n.date || ''}</div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
   }
 
   function renderMath(el) {
@@ -455,7 +466,7 @@
     return str
       .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id, label) => {
         const target = notesData.find(n => n.id === id.trim());
-        const textLabel = label ? label.trim() : (target ? target.title : id.trim());
+        const textLabel = label ? label.trim() : (target ? getLocalizedNote(target).title : id.trim());
         return `<a class="note-link" onclick="jumpToNote('${id.trim()}')">${textLabel}</a>`;
       })
       .replace(/\[(\d+)\]/g, `<span class="sn-ref" onclick="openSidenote($1)">[$1]</span>`);
@@ -469,19 +480,41 @@
     text = text.replace(/\\begin\{enumerate\}([\s\S]*?)\\end\{enumerate\}/g, (_, inner) =>
       `\n\n<ol>${inner.split('\\item').map(s => s.trim()).filter(Boolean).map(i => `<li>${processInline(i)}</li>`).join('')}</ol>\n\n`
     );
-    text = text.replace(/:::([^\n]+)\n([\s\S]*?):::/g, (_, t, c) =>
-      `\n\n<details class="step-block"><summary>${processInline(t.trim())}</summary><div class="step-content">${processInline(c.trim()).replace(/\n/g, '<br>')}</div></details>\n\n`
-    );
 
-    return text.split(/\n{2,}/).map(block => {
-      const tr = block.trim();
-      if (!tr) return '';
-      if (tr.startsWith('<ul>') || tr.startsWith('<ol>') || tr.startsWith('<details')) return tr;
+    // Adım bloklarını geçici placeholder ile çıkarıp ardışık olanları tek birleşik .step-group içinde topla
+    const stepTokens = [];
+    text = text.replace(/:::([^\n]+)\n([\s\S]*?):::/g, (_, title, content) => {
+      const idx = stepTokens.length;
+      stepTokens.push(`<details class="step-block"><summary>${processInline(title.trim())}</summary><div class="step-content">${processInline(content.trim()).replace(/\n/g, '<br>')}</div></details>`);
+      return `\n\n__STEP_${idx}__\n\n`;
+    });
+
+    const blocks = text.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+    const out = [];
+    let stepBuffer = [];
+
+    function flushSteps() {
+      if (stepBuffer.length) {
+        out.push(`<div class="step-group">${stepBuffer.join('')}</div>`);
+        stepBuffer = [];
+      }
+    }
+
+    blocks.forEach(tr => {
+      const m = tr.match(/^__STEP_(\d+)__$/);
+      if (m) {
+        stepBuffer.push(stepTokens[Number(m[1])]);
+        return;
+      }
+      flushSteps();
+      if (tr.startsWith('<ul>') || tr.startsWith('<ol>')) { out.push(tr); return; }
       const lines = tr.split('\n');
-      if (lines.every(l => /^\s*[-*]\s+/.test(l))) return `<ul>${lines.map(l => `<li>${processInline(l.replace(/^\s*[-*]\s+/, ''))}</li>`).join('')}</ul>`;
-      if (lines.every(l => /^\s*\d+[\.\-\)]\s+/.test(l))) return `<ol>${lines.map(l => `<li>${processInline(l.replace(/^\s*\d+[\.\-\)]\s+/, ''))}</li>`).join('')}</ol>`;
-      return `<p>${processInline(tr).replace(/\n/g, '<br>')}</p>`;
-    }).join('');
+      if (lines.every(l => /^\s*[-*]\s+/.test(l))) { out.push(`<ul>${lines.map(l => `<li>${processInline(l.replace(/^\s*[-*]\s+/, ''))}</li>`).join('')}</ul>`); return; }
+      if (lines.every(l => /^\s*\d+[\.\-\)]\s+/.test(l))) { out.push(`<ol>${lines.map(l => `<li>${processInline(l.replace(/^\s*\d+[\.\-\)]\s+/, ''))}</li>`).join('')}</ol>`); return; }
+      out.push(`<p>${processInline(tr).replace(/\n/g, '<br>')}</p>`);
+    });
+    flushSteps();
+    return out.join('');
   }
 
   function jumpToNote(id) {
@@ -497,95 +530,122 @@
     const anyClosed = Array.from(blocks).some(b => !b.open);
     blocks.forEach(b => b.open = anyClosed);
     const btn = document.getElementById('proofToggleBtn');
-    if (btn) btn.textContent = anyClosed ? 'Adımları Kapat' : 'Tekte İspat (Tümünü Aç)';
+    if (btn) btn.textContent = anyClosed ? t('closeAll') : t('openAll');
   }
 
   function selectNote(id) {
-    const note = notesData.find(n => n.id === id);
-    if (!note) return;
+    const rawNote = notesData.find(n => n.id === id);
+    if (!rawNote) return;
     currentNoteId = id;
     activeSidenoteNum = null;
     showAllSidenotes = false;
-    document.getElementById('toggleAllSidenotes').textContent = 'Tümünü Göster';
+    document.getElementById('toggleAllSidenotes').textContent = t('showAllSn');
     document.getElementById('toggleAllSidenotes').classList.remove('active');
 
-    const words = (note.body || '').trim().split(/\s+/).filter(Boolean).length;
+    const loc = getLocalizedNote(rawNote);
+    const words = (loc.body || '').trim().split(/\s+/).filter(Boolean).length;
     const mins = Math.max(1, Math.round(words / 180));
-    const hasSteps = /:::[^\n]+\n[\s\S]*?:::/.test(note.body || '');
+    const hasSteps = /:::[^\n]+\n[\s\S]*?:::/.test(loc.body || '');
 
     const container = document.getElementById('articleContainer');
     container.classList.add('fade-out');
     setTimeout(() => {
       container.innerHTML = `
-        <div class="article-tag">${note.category}</div>
-        <h2 class="article-title">${note.title}</h2>
-        <div class="article-meta-bar">
-          <span>${note.date || ''}</span>
-          <span>~${mins} dk okuma</span>
-          ${hasSteps ? `<button id="proofToggleBtn" onclick="toggleAllProofSteps()">Tekte İspat (Tümünü Aç)</button>` : ''}
+        <div class="article-tag">
+          <span>${rawNote.category}</span>
+          ${loc.isFallback ? `<span class="fallback-badge">${t('fallbackBadge')}</span>` : ''}
         </div>
-        <div class="article-body">${formatBody(note.body || '')}</div>
+        <h2 class="article-title">${loc.title}</h2>
+        <div class="article-meta-bar">
+          <span>${rawNote.date || ''}</span>
+          <span>~${mins} ${t('minRead')}</span>
+          ${hasSteps ? `<button id="proofToggleBtn" onclick="toggleAllProofSteps()">${t('openAll')}</button>` : ''}
+        </div>
+        <div class="article-body">${formatBody(loc.body || '')}</div>
       `;
       renderMath(container);
       renderSidenotesPanel();
       renderSidebar(getBooksMap()[currentBook] || []);
       container.classList.remove('fade-out');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 150);
+    }, 140);
   }
 
   function openSidenote(num) {
-    const lay = document.getElementById('layout');
-    if (lay.classList.contains('hide-sidenotes')) toggleSidenotes();
+    if (document.getElementById('layout').classList.contains('hide-sidenotes')) toggleSidenotes();
     activeSidenoteNum = num;
     showAllSidenotes = false;
-    document.getElementById('toggleAllSidenotes').textContent = 'Tümünü Göster';
+    document.getElementById('toggleAllSidenotes').textContent = t('showAllSn');
     document.getElementById('toggleAllSidenotes').classList.remove('active');
     renderSidenotesPanel();
   }
   function toggleShowAllSidenotes() {
     showAllSidenotes = !showAllSidenotes;
     const btn = document.getElementById('toggleAllSidenotes');
-    btn.textContent = showAllSidenotes ? 'Sadece Seçili' : 'Tümünü Göster';
+    btn.textContent = showAllSidenotes ? t('onlySelectedSn') : t('showAllSn');
     btn.classList.toggle('active', showAllSidenotes);
     renderSidenotesPanel();
   }
   function renderSidenotesPanel() {
     const snList = document.getElementById('sidenotesList');
-    const note = notesData.find(n => n.id === currentNoteId);
-    const arr = note && Array.isArray(note.sidenotes) ? note.sidenotes : [];
-    if (!arr.length) { snList.innerHTML = '<div class="sidenote-empty">Bu not için yan not yok.</div>'; return; }
+    const rawNote = notesData.find(n => n.id === currentNoteId);
+    const arr = rawNote ? getLocalizedNote(rawNote).sidenotes : [];
+    if (!arr.length) { snList.innerHTML = `<div class="sidenote-empty">${t('noSn')}</div>`; return; }
     const toShow = showAllSidenotes ? arr : (activeSidenoteNum !== null ? arr.filter(s => Number(s.num) === Number(activeSidenoteNum)) : []);
-    if (!toShow.length) { snList.innerHTML = '<div class="sidenote-empty">Metindeki <strong>[1]</strong>, <strong>[2]</strong> numaralarına tıkla veya <strong>Tümünü Göster</strong>\'i kullan.</div>'; return; }
-    snList.innerHTML = toShow.map(s => `<div class="sidenote-card"><strong>Not [${s.num}]</strong><div>${s.text}</div></div>`).join('');
+    if (!toShow.length) { snList.innerHTML = `<div class="sidenote-empty">${t('snHint')}</div>`; return; }
+    snList.innerHTML = toShow.map(s => `<div class="sidenote-card"><strong>${t('snPrefix')} [${s.num}]</strong><div>${s.text}</div></div>`).join('');
     renderMath(snList);
   }
 
-  // --- PDF Dışa Aktarma (Sayfa / Konu / Tüm Kitap) ---
+  // Temiz, Sıralı, Karışmayan PDF Çıktısı
   function exportPDF(mode) {
     document.getElementById('pdfDropdown').classList.remove('open');
     const printArea = document.getElementById('printArea');
-    let targets = [];
+    printArea.innerHTML = '';
+
+    const books = getBooksMap();
+    let sections = [];
+
     if (mode === 'page') {
       const n = notesData.find(x => x.id === currentNoteId);
-      if (n) targets = [n];
+      if (n) sections.push({ title: n.category, items: [n], cover: false });
     } else if (mode === 'topic') {
-      targets = getBooksMap()[currentBook] || [];
+      const items = books[currentBook] || [];
+      if (items.length) sections.push({ title: currentBook, items, cover: true });
     } else {
-      const books = getBooksMap();
-      Object.values(books).forEach(arr => targets.push(...arr));
+      Object.entries(books).forEach(([bookName, items]) => {
+        if (items.length) sections.push({ title: bookName, items, cover: true });
+      });
     }
 
-    printArea.innerHTML = targets.map(n => `
-      <div class="print-page">
-        <div style="font-size:0.8rem; color:#555; text-transform:uppercase; margin-bottom:0.2rem;">${n.category}</div>
-        <h1 style="font-size:1.9rem; margin-bottom:0.6rem;">${n.title}</h1>
-        <div style="line-height:1.7;">${formatBody(n.body || '').replace(/<details class="step-block"/g, '<details class="step-block" open')}</div>
-        ${(n.sidenotes && n.sidenotes.length) ? `<hr style="margin:1.2rem 0;"><h4 style="margin-bottom:0.4rem;">Yan Notlar</h4>${n.sidenotes.map(s => `<p style="font-size:0.88rem; margin-bottom:0.3rem;"><strong>[${s.num}]</strong> ${s.text}</p>`).join('')}` : ''}
-      </div>
-    `).join('');
+    const htmlParts = [];
+    sections.forEach(sec => {
+      if (sec.cover) {
+        htmlParts.push(`
+          <div class="print-cover">
+            <div style="font-size:0.9rem; color:#555; text-transform:uppercase; letter-spacing:2px; margin-bottom:1rem;">${t('bookTag')}</div>
+            <h1 style="font-size:2.6rem; margin-bottom:0.8rem;">${sec.title}</h1>
+            <div style="color:#666; font-size:1rem;">${sec.items.length} ${t('chapters')}</div>
+          </div>
+        `);
+      }
+      sec.items.forEach((n, idx) => {
+        const loc = getLocalizedNote(n);
+        const bodyHtml = formatBody(loc.body || '').replace(/<details class="step-block"/g, '<details class="step-block" open');
+        htmlParts.push(`
+          <div class="print-page">
+            <div style="font-size:0.78rem; color:#555; text-transform:uppercase; margin-bottom:0.2rem;">${sec.title} · ${idx + 1}</div>
+            <h1 style="font-size:1.85rem; margin-bottom:0.7rem;">${loc.title}</h1>
+            <div style="line-height:1.7;">${bodyHtml}</div>
+            ${(loc.sidenotes && loc.sidenotes.length) ? `<hr style="margin:1.25rem 0; border:none; border-top:1px solid #ccc;"><h4 style="margin-bottom:0.45rem;">${t('sidenotes')}</h4>${loc.sidenotes.map(s => `<p style="font-size:0.88rem; margin-bottom:0.3rem;"><strong>[${s.num}]</strong> ${s.text}</p>`).join('')}` : ''}
+          </div>
+        `);
+      });
+    });
+
+    printArea.innerHTML = htmlParts.join('');
     renderMath(printArea);
-    setTimeout(() => window.print(), 250);
+    setTimeout(() => window.print(), 350);
   }
 
   initCanvas();
