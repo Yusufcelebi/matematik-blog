@@ -36,10 +36,7 @@
     button.danger { color: var(--danger); border-color: transparent; background: transparent; padding: 0.25rem 0.5rem; }
     button.danger:hover { background: rgba(248,81,73,0.15); border-color: var(--danger); }
 
-    #loginOverlay {
-      position: fixed; inset: 0; background: var(--bg);
-      display: flex; align-items: center; justify-content: center; z-index: 999; padding: 1rem;
-    }
+    #loginOverlay { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 1rem; }
     .login-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; }
     .login-card h2 { margin-bottom: 1.1rem; font-size: 1.15rem; }
     .login-card label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.25rem; }
@@ -51,11 +48,12 @@
     .title-input { flex: 1; min-width: 200px; background: transparent; border: none; border-bottom: 1px solid var(--border); color: var(--text); font-size: 1.55rem; font-weight: 700; padding: 0.3rem 0; outline: none; }
     .cat-input { width: 200px; max-width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 0.45rem 0.7rem; border-radius: 6px; font-size: 0.84rem; outline: none; }
 
+    .lang-tabs { display: flex; gap: 0.4rem; margin-bottom: 0.55rem; }
     .quick-bar { display: flex; gap: 0.35rem; margin-bottom: 0.55rem; flex-wrap: wrap; }
     .quick-bar button { padding: 0.28rem 0.58rem; font-size: 0.75rem; }
 
     .body-textarea {
-      flex: 1; min-height: 48vh; width: 100%; background: var(--surface); color: var(--text);
+      flex: 1; min-height: 46vh; width: 100%; background: var(--surface); color: var(--text);
       border: 1px solid var(--border); border-radius: 8px; padding: 1.05rem;
       font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 0.93rem;
       line-height: 1.7; resize: vertical; outline: none;
@@ -68,11 +66,7 @@
     .sn-badge { background: rgba(88,166,255,0.15); color: var(--blue); border: 1px solid rgba(88,166,255,0.3); padding: 0.3rem 0.5rem; border-radius: 5px; font-size: 0.78rem; font-weight: 600; min-width: 40px; text-align: center; }
     .sn-input { flex: 1; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 5px; padding: 0.42rem 0.65rem; font-size: 0.84rem; outline: none; }
 
-    /* Sağ Panel (Büyük ekranda yan yana, küçük ekranda overlay) */
-    .side-drawer {
-      width: 430px; max-width: 46vw; background: var(--surface); border-left: 1px solid var(--border);
-      display: flex; flex-direction: column; height: 100%; overflow: hidden; flex-shrink: 0;
-    }
+    .side-drawer { width: 430px; max-width: 46vw; background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column; height: 100%; overflow: hidden; flex-shrink: 0; }
     .side-drawer.closed { display: none; }
     .drawer-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0.5rem 0.7rem; gap: 0.4rem; }
     .drawer-content { flex: 1; overflow-y: auto; padding: 0 1.05rem 1.05rem 1.05rem; }
@@ -84,8 +78,16 @@
     #previewPane .p-body p { margin-bottom: 0.85rem; }
     #previewPane ul, #previewPane ol { margin: 0.4rem 0 0.9rem 1.4rem; }
     .sn-ref-prev { color: var(--blue); font-size: 0.75rem; vertical-align: super; font-weight: 700; }
-    details.step-block-prev { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--blue); border-radius: 6px; padding: 0.55rem 0.8rem; margin: 0.65rem 0; }
-    details.step-block-prev summary { cursor: pointer; color: var(--blue); font-weight: 600; font-size: 0.86rem; }
+
+    /* Tek Bar Birleşik İspat Önizlemesi */
+    .step-group-prev { background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 8px; margin: 0.8rem 0; overflow: hidden; }
+    .step-group-prev details.step-block-prev { border: none; border-bottom: 1px solid var(--border); margin: 0; border-radius: 0; padding: 0; }
+    .step-group-prev details.step-block-prev:last-child { border-bottom: none; }
+    .step-group-prev summary { cursor: pointer; color: var(--blue); font-weight: 600; font-size: 0.86rem; padding: 0.6rem 0.85rem; list-style: none; }
+    .step-group-prev summary::before { content: "▸ "; }
+    .step-group-prev details[open] summary::before { content: "▾ "; }
+    .step-group-prev .step-body-prev { padding: 0.45rem 0.9rem 0.75rem 1.15rem; border-top: 1px dashed var(--border); font-size: 0.9rem; }
+
     .prev-sn-box { margin-top: 1.2rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
     .prev-sn-item { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--blue); padding: 0.55rem 0.75rem; border-radius: 5px; font-size: 0.84rem; margin-top: 0.45rem; }
 
@@ -113,10 +115,7 @@
 
     @media (max-width: 900px) {
       .workspace { height: auto; min-height: calc(100vh - 56px); overflow: visible; }
-      .side-drawer {
-        position: fixed; right: 0; top: 56px; bottom: 0; width: 92vw; max-width: 400px;
-        z-index: 400; box-shadow: -12px 0 30px rgba(0,0,0,0.5);
-      }
+      .side-drawer { position: fixed; right: 0; top: 56px; bottom: 0; width: 92vw; max-width: 400px; z-index: 400; box-shadow: -12px 0 30px rgba(0,0,0,0.5); }
       .editor-pane { padding: 0.9rem; }
     }
   </style>
@@ -156,6 +155,11 @@
 
 <div class="workspace">
   <div class="editor-pane">
+    <div class="lang-tabs">
+      <button id="editLangTr" class="active" onclick="switchEditLang('tr')">Türkçe (TR)</button>
+      <button id="editLangEn" onclick="switchEditLang('en')">English (EN)</button>
+    </div>
+
     <div class="meta-row">
       <input type="text" id="noteTitle" class="title-input" placeholder="Not Başlığı..." oninput="onContentChange()">
       <input type="text" id="noteCategory" class="cat-input" placeholder="Kitap / Kategori" oninput="onContentChange()">
@@ -165,14 +169,14 @@
       <button onclick="insertWithUndo(':::Adım 1: Başlık\nAçıklama buraya.\n:::')">+ Adım Kutusu</button>
       <button onclick="insertWithUndo('- Madde 1\n- Madde 2')">+ Madde Liste</button>
       <button onclick="insertWithUndo('1. Birinci\n2. İkinci')">+ Numaralı Liste</button>
-      <button onclick="insertWithUndo('$$\\n\\n$$')">+ Blok Formül</button>
+      <button onclick="insertWithUndo('$$\n\n$$')">+ Blok Formül</button>
     </div>
 
     <textarea id="noteBody" class="body-textarea" placeholder="İçeriğinizi buraya yazın..." oninput="onContentChange()"></textarea>
 
     <div class="sidenotes-section">
       <div class="sidenotes-header">
-        <span><strong>Yan Notlar:</strong> Metinde <code>[1]</code>, <code>[2]</code> yazdığın yerlere karşılık gelen LaTeX destekli açıklamalar.</span>
+        <span><strong id="snSectionLabel">Yan Notlar (TR):</strong> Metinde <code>[1]</code>, <code>[2]</code> yazdığın yerlere karşılık gelen LaTeX destekli açıklamalar.</span>
         <button onclick="addSidenote()">+ Yan Not Ekle</button>
       </div>
       <div id="sidenotesList"></div>
@@ -232,7 +236,8 @@
     { name: 'Yunan Harfleri', tags: 'yunan alpha beta gamma delta epsilon theta lambda pi sigma phi omega', chips: ['\\alpha', '\\beta', '\\gamma', '\\delta', '\\varepsilon', '\\theta', '\\lambda', '\\pi', '\\sigma', '\\varphi', '\\omega'] }
   ];
 
-  let sidenotes = [];
+  let editLang = 'tr';
+  let draftState = { title: '', body: '', sidenotes: [], title_en: '', body_en: '', sidenotes_en: [], category: '' };
   let currentTab = 'preview';
   let drawerOpen = true;
   let editingNoteId = null;
@@ -261,6 +266,35 @@
     };
   }
 
+  function syncInputsToState() {
+    draftState.category = document.getElementById('noteCategory').value;
+    if (editLang === 'tr') {
+      draftState.title = document.getElementById('noteTitle').value;
+      draftState.body = document.getElementById('noteBody').value;
+    } else {
+      draftState.title_en = document.getElementById('noteTitle').value;
+      draftState.body_en = document.getElementById('noteBody').value;
+    }
+  }
+  function syncStateToInputs() {
+    document.getElementById('noteCategory').value = draftState.category || '';
+    document.getElementById('noteTitle').value = editLang === 'tr' ? (draftState.title || '') : (draftState.title_en || '');
+    document.getElementById('noteTitle').placeholder = editLang === 'tr' ? 'Not Başlığı...' : 'Note Title (English)...';
+    document.getElementById('noteBody').value = editLang === 'tr' ? (draftState.body || '') : (draftState.body_en || '');
+    document.getElementById('noteBody').placeholder = editLang === 'tr' ? 'İçeriğinizi buraya yazın...' : 'Write English translation here...';
+    document.getElementById('snSectionLabel').textContent = editLang === 'tr' ? 'Yan Notlar (TR):' : 'Sidenotes (EN):';
+    renderSidenotes();
+  }
+  function switchEditLang(l) {
+    syncInputsToState();
+    editLang = l;
+    document.getElementById('editLangTr').classList.toggle('active', l === 'tr');
+    document.getElementById('editLangEn').classList.toggle('active', l === 'en');
+    syncStateToInputs();
+    updatePreview();
+  }
+  function getActiveSidenotes() { return editLang === 'tr' ? draftState.sidenotes : draftState.sidenotes_en; }
+
   function toggleDrawer(tab) {
     const drawer = document.getElementById('sideDrawer');
     if (drawerOpen && currentTab === tab) closeDrawer();
@@ -284,15 +318,11 @@
     if (tab === 'notes') fetchNotesList();
   }
 
-  // Ctrl+Z geçmişini bozmayan ekleme fonksiyonu
   function insertWithUndo(text) {
     const ta = document.getElementById('noteBody');
     ta.focus();
     const ok = document.execCommand('insertText', false, text);
-    if (!ok) {
-      const s = ta.selectionStart, e = ta.selectionEnd;
-      ta.setRangeText(text, s, e, 'end');
-    }
+    if (!ok) ta.setRangeText(text, ta.selectionStart, ta.selectionEnd, 'end');
     onContentChange();
   }
   function copyOnly(code) {
@@ -301,26 +331,27 @@
     setTimeout(() => document.getElementById('statusBar').textContent = 'Taslak kaydedildi', 1800);
   }
 
-  // Klavye kısayolları
   document.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveDraft(); updatePreview(); }
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); publishToGitHub(); }
   });
 
   function addSidenote(text = '') {
-    const nextNum = sidenotes.length ? Math.max(...sidenotes.map(s => s.num)) + 1 : 1;
-    sidenotes.push({ num: nextNum, text });
+    const arr = getActiveSidenotes();
+    const nextNum = arr.length ? Math.max(...arr.map(s => s.num)) + 1 : 1;
+    arr.push({ num: nextNum, text });
     renderSidenotes(); onContentChange();
   }
-  function removeSidenote(i) { sidenotes.splice(i, 1); renderSidenotes(); onContentChange(); }
-  function updateSidenote(i, val) { sidenotes[i].text = val; onContentChange(); }
+  function removeSidenote(i) { getActiveSidenotes().splice(i, 1); renderSidenotes(); onContentChange(); }
+  function updateSidenote(i, val) { getActiveSidenotes()[i].text = val; onContentChange(); }
   function renderSidenotes() {
     const list = document.getElementById('sidenotesList');
-    if (!sidenotes.length) { list.innerHTML = '<div style="font-size:0.8rem; color:var(--muted);">Henüz yan not yok.</div>'; return; }
-    list.innerHTML = sidenotes.map((sn, i) => `
+    const arr = getActiveSidenotes();
+    if (!arr.length) { list.innerHTML = '<div style="font-size:0.8rem; color:var(--muted);">Henüz yan not yok.</div>'; return; }
+    list.innerHTML = arr.map((sn, i) => `
       <div class="sn-item">
         <div class="sn-badge">[${sn.num}]</div>
-        <input class="sn-input" value="${(sn.text || '').replace(/"/g, '&quot;')}" placeholder="Açıklama (LaTeX yazılabilir: $G \\neq \\emptyset$)" oninput="updateSidenote(${i}, this.value)">
+        <input class="sn-input" value="${(sn.text || '').replace(/"/g, '&quot;')}" placeholder="Açıklama ($G \\neq \\emptyset$)" oninput="updateSidenote(${i}, this.value)">
         <button class="danger" onclick="removeSidenote(${i})">✕</button>
       </div>
     `).join('');
@@ -333,58 +364,62 @@
   }
   function startNewNote() {
     setEditingState(null);
-    document.getElementById('noteTitle').value = '';
-    document.getElementById('noteCategory').value = '';
-    document.getElementById('noteBody').value = '';
-    sidenotes = []; renderSidenotes(); onContentChange();
+    draftState = { title: '', body: '', sidenotes: [], title_en: '', body_en: '', sidenotes_en: [], category: '' };
+    syncStateToInputs(); onContentChange();
   }
-  function onContentChange() { updatePreview(); saveDraft(); }
+  function onContentChange() { syncInputsToState(); updatePreview(); saveDraft(); }
   function saveDraft() {
-    localStorage.setItem('note_draft', JSON.stringify({
-      title: document.getElementById('noteTitle').value,
-      category: document.getElementById('noteCategory').value,
-      body: document.getElementById('noteBody').value,
-      sidenotes
-    }));
+    localStorage.setItem('note_draft', JSON.stringify(draftState));
     document.getElementById('statusBar').textContent = 'Taslak kaydedildi';
   }
   function loadDraft() {
     const raw = localStorage.getItem('note_draft');
-    if (!raw) { renderSidenotes(); return; }
-    try {
-      const d = JSON.parse(raw);
-      document.getElementById('noteTitle').value = d.title || '';
-      document.getElementById('noteCategory').value = d.category || '';
-      document.getElementById('noteBody').value = d.body || '';
-      sidenotes = Array.isArray(d.sidenotes) ? d.sidenotes : [];
-      renderSidenotes();
-    } catch {}
+    if (raw) {
+      try {
+        const d = JSON.parse(raw);
+        draftState = {
+          title: d.title || '', body: d.body || '', sidenotes: Array.isArray(d.sidenotes) ? d.sidenotes : [],
+          title_en: d.title_en || '', body_en: d.body_en || '', sidenotes_en: Array.isArray(d.sidenotes_en) ? d.sidenotes_en : [],
+          category: d.category || ''
+        };
+      } catch {}
+    }
+    syncStateToInputs();
   }
 
   function updatePreview() {
-    document.getElementById('prevTitle').textContent = document.getElementById('noteTitle').value || 'Başlıksız Not';
-    document.getElementById('prevCat').textContent = document.getElementById('noteCategory').value || 'Genel';
+    document.getElementById('prevTitle').textContent = document.getElementById('noteTitle').value || (editLang === 'tr' ? 'Başlıksız Not' : 'Untitled Note');
+    document.getElementById('prevCat').textContent = (draftState.category || 'Genel') + ` · ${editLang.toUpperCase()}`;
     let text = document.getElementById('noteBody').value || '';
-    text = text.replace(/:::([^\n]+)\n([\s\S]*?):::/g, (_, t, c) =>
-      `\n\n<details class="step-block-prev"><summary>${t.trim()}</summary><div style="margin-top:0.4rem;">${c.trim().replace(/\n/g, '<br>')}</div></details>\n\n`
-    );
-    const htmlBody = text.split(/\n{2,}/).map(block => {
-      const tr = block.trim();
-      if (!tr) return '';
-      if (tr.startsWith('<details')) return tr;
-      const lines = tr.split('\n');
-      if (lines.every(l => /^\s*[-*]\s+/.test(l))) return `<ul>${lines.map(l => `<li>${l.replace(/^\s*[-*]\s+/, '')}</li>`).join('')}</ul>`;
-      if (lines.every(l => /^\s*\d+[\.\-\)]\s+/.test(l))) return `<ol>${lines.map(l => `<li>${l.replace(/^\s*\d+[\.\-\)]\s+/, '')}</li>`).join('')}</ol>`;
-      return `<p>${tr.replace(/\[(\d+)\]/g, '<span class="sn-ref-prev">[$1]</span>').replace(/\n/g, '<br>')}</p>`;
-    }).join('');
-    const prevEl = document.getElementById('prevBody');
-    prevEl.innerHTML = htmlBody || '<span style="color:var(--muted);">Yazmaya başladığında burada görünecek...</span>';
 
-    const prevSn = document.getElementById('prevSidenotes');
-    if (sidenotes.length) {
-      prevSn.innerHTML = `<div style="font-size:0.75rem; color:var(--muted); text-transform:uppercase;">Yan Not Önizleme</div>` +
-        sidenotes.map(s => `<div class="prev-sn-item"><strong>[${s.num}]</strong> ${s.text}</div>`).join('');
-    } else prevSn.innerHTML = '';
+    const stepTokens = [];
+    text = text.replace(/:::([^\n]+)\n([\s\S]*?):::/g, (_, t, c) => {
+      const idx = stepTokens.length;
+      stepTokens.push(`<details class="step-block-prev"><summary>${t.trim()}</summary><div class="step-body-prev">${c.trim().replace(/\n/g, '<br>')}</div></details>`);
+      return `\n\n__STEP_${idx}__\n\n`;
+    });
+
+    const blocks = text.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+    const out = [];
+    let stepBuf = [];
+    const flush = () => { if (stepBuf.length) { out.push(`<div class="step-group-prev">${stepBuf.join('')}</div>`); stepBuf = []; } };
+
+    blocks.forEach(tr => {
+      const m = tr.match(/^__STEP_(\d+)__$/);
+      if (m) { stepBuf.push(stepTokens[Number(m[1])]); return; }
+      flush();
+      const lines = tr.split('\n');
+      if (lines.every(l => /^\s*[-*]\s+/.test(l))) { out.push(`<ul>${lines.map(l => `<li>${l.replace(/^\s*[-*]\s+/, '')}</li>`).join('')}</ul>`); return; }
+      if (lines.every(l => /^\s*\d+[\.\-\)]\s+/.test(l))) { out.push(`<ol>${lines.map(l => `<li>${l.replace(/^\s*\d+[\.\-\)]\s+/, '')}</li>`).join('')}</ol>`); return; }
+      out.push(`<p>${tr.replace(/\[(\d+)\]/g, '<span class="sn-ref-prev">[$1]</span>').replace(/\n/g, '<br>')}</p>`);
+    });
+    flush();
+
+    document.getElementById('prevBody').innerHTML = out.join('') || '<span style="color:var(--muted);">Yazmaya başladığında burada görünecek...</span>';
+    const arr = getActiveSidenotes();
+    document.getElementById('prevSidenotes').innerHTML = arr.length
+      ? `<div style="font-size:0.75rem; color:var(--muted); text-transform:uppercase;">Yan Not Önizleme (${editLang.toUpperCase()})</div>` + arr.map(s => `<div class="prev-sn-item"><strong>[${s.num}]</strong> ${s.text}</div>`).join('')
+      : '';
 
     if (window.renderMathInElement) {
       renderMathInElement(document.getElementById('previewPane'), {
@@ -403,9 +438,7 @@
     );
     const container = document.getElementById('latexResults');
     container.innerHTML = filtered.map(item => {
-      if (item.chips) {
-        return `<div class="latex-card"><div class="latex-label">${item.name} (tıkla: kopyala)</div><div class="chip-row">${item.chips.map(c => `<button class="sym-chip" onclick='copyOnly(${JSON.stringify(c)})'>$${c}$</button>`).join('')}</div></div>`;
-      }
+      if (item.chips) return `<div class="latex-card"><div class="latex-label">${item.name} (tıkla: kopyala)</div><div class="chip-row">${item.chips.map(c => `<button class="sym-chip" onclick='copyOnly(${JSON.stringify(c)})'>$${c}$</button>`).join('')}</div></div>`;
       return `<div class="latex-card"><div class="latex-label">${item.name}</div><div class="latex-render">$$${item.code}$$</div><div class="latex-code">${item.code}</div><div class="latex-actions"><button onclick='insertWithUndo(${JSON.stringify("$" + item.code + "$")})'>Ekle ($...$)</button><button onclick='copyOnly(${JSON.stringify(item.code)})'>Kopyala</button></div></div>`;
     }).join('') || '<div style="color:var(--muted); font-size:0.85rem;">Sonuç bulunamadı.</div>';
     if (window.renderMathInElement) {
@@ -425,20 +458,21 @@
     } catch (e) { listEl.innerHTML = `<div style="color:var(--danger); font-size:0.85rem;">Hata: ${e.message}</div>`; }
   }
   function renderManageNotes() {
-    const listEl = document.getElementById('manageNotesList');
-    listEl.innerHTML = remoteNotes.map(n => {
+    document.getElementById('manageNotesList').innerHTML = remoteNotes.map(n => {
       const linkSyntax = `[[${n.id}|${n.title}]]`;
-      return `<div class="manage-card ${n.id === editingNoteId ? 'editing' : ''}"><div class="manage-title">${n.title}</div><div class="manage-meta">${n.category} · ${n.date}</div><div class="manage-actions"><button onclick="loadNoteForEdit('${n.id}')">Düzenle</button><button onclick='insertWithUndo(${JSON.stringify(linkSyntax)})'>Link Ekle</button><button onclick='copyOnly(${JSON.stringify(linkSyntax)})'>Link Kopyala</button><button class="danger" onclick="deleteNote('${n.id}')">Sil</button></div></div>`;
+      const enBadge = (n.body_en && n.body_en.trim()) ? ' · EN ✓' : '';
+      return `<div class="manage-card ${n.id === editingNoteId ? 'editing' : ''}"><div class="manage-title">${n.title}</div><div class="manage-meta">${n.category} · ${n.date}${enBadge}</div><div class="manage-actions"><button onclick="loadNoteForEdit('${n.id}')">Düzenle</button><button onclick='insertWithUndo(${JSON.stringify(linkSyntax)})'>Link Ekle</button><button onclick='copyOnly(${JSON.stringify(linkSyntax)})'>Link Kopyala</button><button class="danger" onclick="deleteNote('${n.id}')">Sil</button></div></div>`;
     }).join('') || '<div style="color:var(--muted); font-size:0.85rem;">Not yok.</div>';
   }
   function loadNoteForEdit(id) {
     const n = remoteNotes.find(x => x.id === id); if (!n) return;
     setEditingState(n.id);
-    document.getElementById('noteTitle').value = n.title || '';
-    document.getElementById('noteCategory').value = n.category || '';
-    document.getElementById('noteBody').value = n.body || '';
-    sidenotes = Array.isArray(n.sidenotes) ? JSON.parse(JSON.stringify(n.sidenotes)) : [];
-    renderSidenotes(); onContentChange(); renderManageNotes();
+    draftState = {
+      title: n.title || '', body: n.body || '', sidenotes: Array.isArray(n.sidenotes) ? JSON.parse(JSON.stringify(n.sidenotes)) : [],
+      title_en: n.title_en || '', body_en: n.body_en || '', sidenotes_en: Array.isArray(n.sidenotes_en) ? JSON.parse(JSON.stringify(n.sidenotes_en)) : [],
+      category: n.category || ''
+    };
+    syncStateToInputs(); updatePreview(); saveDraft(); renderManageNotes();
   }
   async function deleteNote(id) {
     const n = remoteNotes.find(x => x.id === id);
@@ -453,6 +487,7 @@
     remoteNotes = notes; renderManageNotes();
   }
   async function publishToGitHub() {
+    syncInputsToState();
     const status = document.getElementById('statusBar');
     status.textContent = editingNoteId ? 'Güncelleniyor...' : 'Yayınlanıyor...';
     const { apiUrl, headers } = getApiConfig();
@@ -462,11 +497,14 @@
       if (getRes.ok) { const d = await getRes.json(); sha = d.sha; notes = JSON.parse(decodeURIComponent(escape(atob(d.content.replace(/\n/g, ''))))); }
       const payload = {
         id: editingNoteId || ('not-' + Date.now()),
-        title: document.getElementById('noteTitle').value.trim() || 'Başlıksız Not',
-        category: document.getElementById('noteCategory').value.trim() || 'Genel',
+        title: (draftState.title || '').trim() || 'Başlıksız Not',
+        category: (draftState.category || '').trim() || 'Genel',
         date: new Date().toISOString().split('T')[0],
-        body: document.getElementById('noteBody').value.trim(),
-        sidenotes: sidenotes.filter(s => s.text.trim())
+        body: (draftState.body || '').trim(),
+        sidenotes: (draftState.sidenotes || []).filter(s => s.text.trim()),
+        title_en: (draftState.title_en || '').trim(),
+        body_en: (draftState.body_en || '').trim(),
+        sidenotes_en: (draftState.sidenotes_en || []).filter(s => s.text.trim())
       };
       if (editingNoteId) { const i = notes.findIndex(x => x.id === editingNoteId); if (i >= 0) notes[i] = payload; else notes.unshift(payload); }
       else notes.unshift(payload);
