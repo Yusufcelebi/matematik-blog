@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Not Stüdyosu (Yönetim)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #0d1015; --surface: #161b22; --text: #e6e9ef;
+      --muted: #8b949e; --accent: #3fb950; --border: #30363d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 1.5rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    input, textarea {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 0.7rem; border-radius: 6px; margin-top: 0.4rem; margin-bottom: 1rem; font-family: inherit;
+    }
+    textarea { font-family: monospace; line-height: 1.5; resize: vertical; }
+    button {
+      background: var(--accent); color: #000; border: none; padding: 0.7rem 1.4rem;
+      border-radius: 6px; font-weight: 600; cursor: pointer;
+    }
+    button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .preview-box { background: var(--bg); border: 1px solid var(--border); padding: 1.2rem; border-radius: 6px; min-height: 300px; line-height: 1.7; }
+    .hidden { display: none; }
+    label { font-size: 0.85rem; color: var(--muted); }
+    .status { margin-top: 0.8rem; font-size: 0.9rem; color: var(--accent); }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+    <h2>Not Yazım Stüdyosu</h2>
+    <a href="index.html"><button class="secondary">Ana Siteye Dön</button></a>
+  </div>
+
+  <!-- Giriş Ekranı -->
+  <div id="loginBox" class="card">
+    <h3 style="margin-bottom:1rem;">GitHub Bağlantısı (Giriş)</h3>
+    <label>GitHub Kullanıcı Adı</label>
+    <input type="text" id="ghUser" placeholder="örnek: kullaniciadi">
+    <label>Repo Adı</label>
+    <input type="text" id="ghRepo" placeholder="örnek: matematik-blog">
+    <label>GitHub Personal Access Token (Sadece tarayıcıda saklanır)</label>
+    <input type="password" id="ghToken" placeholder="github_pat_...">
+    <button onclick="saveAuth()">Giriş Yap ve Stüdyoyu Aç</button>
+  </div>
+
+  <!-- Editör Ekranı -->
+  <div id="editorBox" class="hidden">
+    <div class="grid">
+      <div class="card">
+        <label>Başlık</label>
+        <input type="text" id="noteTitle" placeholder="Örn: Diferansiyel Geometride Eğrilik" oninput="updatePreview()">
+        <label>Kategori</label>
+        <input type="text" id="noteCategory" placeholder="Örn: Geometri" oninput="updatePreview()">
+        <label>İçerik (LaTeX için $...$ veya $$...$$, yan not referansı için [1], [2] kullanın)</label>
+        <textarea id="noteBody" rows="10" placeholder="Metninizi buraya yazın..." oninput="updatePreview()"></textarea>
+        <label>Yan Notlar (Her satır: 1 | Yan not metni)</label>
+        <textarea id="noteSidenotes" rows="4" placeholder="1 | Bu teorem yalnızca tıkız uzaylarda geçerlidir."></textarea>
+        <div style="display:flex; gap:0.8rem;">
+          <button onclick="publishToGitHub()">GitHub'a Yayınla</button>
+          <button class="secondary" onclick="logout()">Çıkış Yap</button>
+        </div>
+        <div id="statusMsg" class="status"></div>
+      </div>
+
+      <div class="card">
+        <label>Canlı LaTeX Önizleme</label>
+        <div id="livePreview" class="preview-box" style="margin-top:0.5rem;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function checkAuth() {
+    const token = localStorage.getItem('gh_token');
+    if (token) {
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('editorBox').classList.remove('hidden');
+    }
+  }
+
+  function saveAuth() {
+    const user = document.getElementById('ghUser').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    const token = document.getElementById('ghToken').value.trim();
+    if (!user || !repo || !token) return alert('Tüm alanları doldurun.');
+    localStorage.setItem('gh_user', user);
+    localStorage.setItem('gh_repo', repo);
+    localStorage.setItem('gh_token', token);
+    checkAuth();
+  }
+
+  function logout() {
+    localStorage.clear();
+    location.reload();
+  }
+
+  function updatePreview() {
+    const title = document.getElementById('noteTitle').value || 'Başlıksız Not';
+    const body = document.getElementById('noteBody').value.replace(/\n\n/g, '<br><br>');
+    const preview = document.getElementById('livePreview');
+    preview.innerHTML = `<h3 style="margin-bottom:0.8rem;">${title}</h3><div>${body}</div>`;
+    if (window.renderMathInElement) {
+      renderMathInElement(preview, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ]
+      });
+    }
+  }
+
+  async function publishToGitHub() {
+    const status = document.getElementById('statusMsg');
+    status.textContent = 'GitHub\'a bağlanılıyor...';
+
+    const user = localStorage.getItem('gh_user');
+    const repo = localStorage.getItem('gh_repo');
+    const token = localStorage.getItem('gh_token');
+    const path = 'data/notes.json';
+    const apiUrl = `https://api.github.com/repos/${user}/${repo}/contents/${path}`;
+
+    const headers = {
+      'Authorization': `Bearer ${token}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+
+    try {
+      // 1. Mevcut dosyayı çek (varsa SHA al)
+      let notes = [];
+      let sha = undefined;
+      const getRes = await fetch(apiUrl, { headers });
+      if (getRes.ok) {
+        const fileData = await getRes.json();
+        sha = fileData.sha;
+        notes = JSON.parse(decodeURIComponent(escape(atob(fileData.content.replace(/\n/g, '')))));
+      }
+
+      // 2. Yeni notu oluştur
+      const sidenotesRaw = document.getElementById('noteSidenotes').value.trim();
+      const sidenotes = sidenotesRaw ? sidenotesRaw.split('\n').map(line => {
+        const [num, ...rest] = line.split('|');
+        return { num: parseInt(num.trim(), 10), text: rest.join('|').trim() };
+      }).filter(s => !isNaN(s.num)) : [];
+
+      const newNote = {
+        id: 'not-' + Date.now(),
+        title: document.getElementById('noteTitle').value.trim() || 'Başlıksız Not',
+        category: document.getElementById('noteCategory').value.trim() || 'Genel',
+        date: new Date().toISOString().split('T')[0],
+        body: document.getElementById('noteBody').value.trim(),
+        sidenotes
+      };
+
+      notes.unshift(newNote);
+
+      // 3. Base64 kodlayıp GitHub'a gönder
+      const updatedContent = btoa(unescape(encodeURIComponent(JSON.stringify(notes, null, 2))));
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          message: `Yeni not eklendi: ${newNote.title}`,
+          content: updatedContent,
+          sha
+        })
+      });
+
+      if (!putRes.ok) throw new Error('GitHub API hatası: ' + putRes.status);
+      status.textContent = 'Başarıyla yayınlandı! Ana site birkaç saniye içinde güncellenecek.';
+    } catch (err) {
+      status.style.color = '#f85149';
+      status.textContent = 'Hata: ' + err.message;
+    }
+  }
+
+  checkAuth();
+</script>
+</body>
+</html>
