@@ -71,7 +71,7 @@
 
     .side-drawer { width: 430px; max-width: 46vw; background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column; height: 100%; overflow: hidden; flex-shrink: 0; }
     .side-drawer.closed { display: none; }
-    .drawer-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0.5rem 0.7rem; gap: 0.4rem; }
+    .drawer-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0.5rem 0.7rem; gap: 0.35rem; flex-wrap: wrap; }
     .drawer-content { flex: 1; overflow-y: auto; padding: 0 1.05rem 1.05rem 1.05rem; }
 
     #previewPane { padding-top: 1rem; }
@@ -81,6 +81,14 @@
     #previewPane .p-body p { margin-bottom: 0.85rem; }
     #previewPane ul, #previewPane ol { margin: 0.4rem 0 0.9rem 1.4rem; }
     .sn-ref-prev { color: var(--blue); font-size: 0.75rem; vertical-align: super; font-weight: 700; }
+
+    .prev-qr-card { display: flex; align-items: center; gap: 0.75rem; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--blue); border-radius: 8px; padding: 0.65rem; margin-bottom: 0.9rem; }
+    .prev-qr-card img { width: 68px; height: 68px; background: #fff; padding: 4px; border-radius: 6px; flex-shrink: 0; }
+
+    .qr-panel { padding-top: 1rem; }
+    .qr-input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.75rem; font-size: 0.86rem; outline: none; margin: 0.5rem 0 0.7rem 0; }
+    .qr-preview-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem; text-align: center; margin-top: 0.8rem; }
+    .qr-preview-box img { width: 180px; height: 180px; background: #fff; padding: 8px; border-radius: 8px; margin-bottom: 0.6rem; }
 
     .step-group-prev { background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 8px; margin: 0.8rem 0; overflow: hidden; }
     .step-group-prev details.step-block-prev { border: none; border-bottom: 1px solid var(--border); margin: 0; border-radius: 0; padding: 0; }
@@ -150,6 +158,7 @@
     <button id="btnNotes" onclick="toggleDrawer('notes')">Notlarım</button>
     <button id="btnPreview" class="active" onclick="toggleDrawer('preview')">Önizleme</button>
     <button id="btnLatex" onclick="toggleDrawer('latex')">LaTeX Ara</button>
+    <button id="btnQr" onclick="toggleDrawer('qr')">QR Oluştur</button>
     <a href="kitaplik.html"><button>Kitap Sırala</button></a>
     <button class="primary" id="publishBtn" onclick="publishToGitHub()">Yayınla</button>
     <a href="index.html"><button>Ana Site</button></a>
@@ -193,12 +202,14 @@
     <div class="drawer-tabs">
       <button id="tabPreview" class="active" onclick="switchDrawerTab('preview')">Önizleme</button>
       <button id="tabLatex" onclick="switchDrawerTab('latex')">LaTeX Ara</button>
+      <button id="tabQr" onclick="switchDrawerTab('qr')">QR Oluştur</button>
       <button style="margin-left:auto;" onclick="closeDrawer()">✕</button>
     </div>
 
     <div id="previewPane" class="drawer-content">
       <div class="p-cat" id="prevCat"></div>
       <h1 id="prevTitle">Başlıksız Not</h1>
+      <div id="prevQrBox"></div>
       <div class="p-body" id="prevBody"></div>
       <div class="prev-sn-box" id="prevSidenotes"></div>
     </div>
@@ -208,6 +219,18 @@
         <input type="text" id="latexSearch" class="latex-search-input" placeholder="Ara: eşit değil, kesir, grup, matris..." oninput="renderLatexLibrary()">
       </div>
       <div id="latexResults"></div>
+    </div>
+
+    <div id="qrPane" class="drawer-content hidden qr-panel">
+      <div style="font-size:0.86rem; color:var(--muted); line-height:1.5;">
+        YouTube video bağlantısını yapıştır, QR kod oluştur ve bu nota ekle. Ana sayfada (`index.html`) başlığın altında otomatik görünür.
+      </div>
+      <input type="url" id="qrUrlInput" class="qr-input" placeholder="https://www.youtube.com/watch?v=..." oninput="renderQrPreview()">
+      <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+        <button class="primary" onclick="attachQrToNote()">Nota Ekle (Ana Sayfa)</button>
+        <button class="danger" onclick="clearNoteQr()">Temizle</button>
+      </div>
+      <div id="qrPreviewArea"></div>
     </div>
 
     <div id="notesPane" class="drawer-content hidden">
@@ -243,17 +266,21 @@
   ];
 
   let editLang = 'tr';
-  let draftState = { title: '', body: '', sidenotes: [], title_en: '', body_en: '', sidenotes_en: [], category: '' };
+  let draftState = { title: '', body: '', sidenotes: [], title_en: '', body_en: '', sidenotes_en: [], category: '', video_url: '' };
   let currentTab = 'preview';
   let drawerOpen = true;
   let editingNoteId = null;
   let remoteNotes = [];
 
+  function getQrUrl(url, size = 180) {
+    return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(url)}`;
+  }
+
   function onKatexReady() { if (window.renderMathInElement) { updatePreview(); renderLatexLibrary(); } }
   function checkAuth() {
     if (localStorage.getItem('gh_token')) {
       document.getElementById('loginOverlay').classList.add('hidden');
-      loadDraft(); renderLatexLibrary(); updatePreview();
+      loadDraft(); renderLatexLibrary(); updatePreview(); renderQrPreview();
     }
   }
   function saveAuth() {
@@ -280,6 +307,41 @@
       apiUrl: `https://api.github.com/repos/${localStorage.getItem('gh_user')}/${localStorage.getItem('gh_repo')}/contents/data/notes.json`,
       headers: { 'Authorization': `Bearer ${localStorage.getItem('gh_token')}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' }
     };
+  }
+
+  // --- QR Oluştur & Nota Ekle ---
+  function renderQrPreview() {
+    const url = (document.getElementById('qrUrlInput').value || '').trim();
+    const area = document.getElementById('qrPreviewArea');
+    if (!url) {
+      area.innerHTML = draftState.video_url
+        ? `<div class="qr-preview-box"><div style="font-size:0.78rem; color:var(--accent); margin-bottom:0.5rem;">Bu nota ekli aktif QR:</div><img src="${getQrUrl(draftState.video_url, 180)}" alt="QR"><div style="font-size:0.74rem; color:var(--muted); word-break:break-all;">${draftState.video_url}</div></div>`
+        : '';
+      return;
+    }
+    area.innerHTML = `
+      <div class="qr-preview-box">
+        <img src="${getQrUrl(url, 180)}" alt="QR Önizleme">
+        <div style="font-size:0.76rem; color:var(--muted); word-break:break-all;">${url}</div>
+      </div>
+    `;
+  }
+  function attachQrToNote() {
+    const url = (document.getElementById('qrUrlInput').value || '').trim();
+    if (!url) return alert('Lütfen geçerli bir YouTube bağlantısı girin.');
+    draftState.video_url = url;
+    saveDraft();
+    updatePreview();
+    renderQrPreview();
+    document.getElementById('statusBar').textContent = 'Video QR nota eklendi (Yayınlamayı unutma)';
+  }
+  function clearNoteQr() {
+    draftState.video_url = '';
+    document.getElementById('qrUrlInput').value = '';
+    saveDraft();
+    updatePreview();
+    renderQrPreview();
+    document.getElementById('statusBar').textContent = 'Video QR kaldırıldı';
   }
 
   // --- Otomatik TR -> EN Akademik Matematik Çevirisi (Gemini API) ---
@@ -370,12 +432,14 @@ Rules:
   }
   function syncStateToInputs() {
     document.getElementById('noteCategory').value = draftState.category || '';
+    document.getElementById('qrUrlInput').value = draftState.video_url || '';
     document.getElementById('noteTitle').value = editLang === 'tr' ? (draftState.title || '') : (draftState.title_en || '');
     document.getElementById('noteTitle').placeholder = editLang === 'tr' ? 'Not Başlığı...' : 'Note Title (English)...';
     document.getElementById('noteBody').value = editLang === 'tr' ? (draftState.body || '') : (draftState.body_en || '');
     document.getElementById('noteBody').placeholder = editLang === 'tr' ? 'İçeriğinizi buraya yazın...' : 'Write English translation here...';
     document.getElementById('snSectionLabel').textContent = editLang === 'tr' ? 'Yan Notlar (TR):' : 'Sidenotes (EN):';
     renderSidenotes();
+    renderQrPreview();
   }
   function switchEditLang(l) {
     syncInputsToState();
@@ -395,18 +459,21 @@ Rules:
   function closeDrawer() {
     drawerOpen = false;
     document.getElementById('sideDrawer').classList.add('closed');
-    ['btnPreview', 'btnLatex', 'btnNotes'].forEach(id => document.getElementById(id).classList.remove('active'));
+    ['btnPreview', 'btnLatex', 'btnNotes', 'btnQr'].forEach(id => document.getElementById(id).classList.remove('active'));
   }
   function switchDrawerTab(tab) {
     currentTab = tab;
-    ['preview', 'latex', 'notes'].forEach(t => {
+    ['preview', 'latex', 'qr', 'notes'].forEach(t => {
       document.getElementById(t + 'Pane').classList.toggle('hidden', t !== tab);
-      document.getElementById('btn' + t[0].toUpperCase() + t.slice(1)).classList.toggle('active', drawerOpen && t === tab);
+      const btnEl = document.getElementById('btn' + t[0].toUpperCase() + t.slice(1));
+      if (btnEl) btnEl.classList.toggle('active', drawerOpen && t === tab);
     });
     document.getElementById('tabPreview').classList.toggle('active', tab === 'preview');
     document.getElementById('tabLatex').classList.toggle('active', tab === 'latex');
+    document.getElementById('tabQr').classList.toggle('active', tab === 'qr');
     if (tab === 'preview') updatePreview();
     if (tab === 'latex') renderLatexLibrary();
+    if (tab === 'qr') renderQrPreview();
     if (tab === 'notes') fetchNotesList();
   }
 
@@ -456,7 +523,7 @@ Rules:
   }
   function startNewNote() {
     setEditingState(null);
-    draftState = { title: '', body: '', sidenotes: [], title_en: '', body_en: '', sidenotes_en: [], category: '' };
+    draftState = { title: '', body: '', sidenotes: [], title_en: '', body_en: '', sidenotes_en: [], category: '', video_url: '' };
     syncStateToInputs(); onContentChange();
   }
   function onContentChange() { syncInputsToState(); updatePreview(); saveDraft(); }
@@ -472,7 +539,7 @@ Rules:
         draftState = {
           title: d.title || '', body: d.body || '', sidenotes: Array.isArray(d.sidenotes) ? d.sidenotes : [],
           title_en: d.title_en || '', body_en: d.body_en || '', sidenotes_en: Array.isArray(d.sidenotes_en) ? d.sidenotes_en : [],
-          category: d.category || ''
+          category: d.category || '', video_url: d.video_url || ''
         };
       } catch {}
     }
@@ -482,6 +549,12 @@ Rules:
   function updatePreview() {
     document.getElementById('prevTitle').textContent = document.getElementById('noteTitle').value || (editLang === 'tr' ? 'Başlıksız Not' : 'Untitled Note');
     document.getElementById('prevCat').textContent = (draftState.category || 'Genel') + ` · ${editLang.toUpperCase()}`;
+
+    const prevQrBox = document.getElementById('prevQrBox');
+    prevQrBox.innerHTML = (draftState.video_url && draftState.video_url.trim())
+      ? `<div class="prev-qr-card"><img src="${getQrUrl(draftState.video_url.trim(), 140)}" alt="QR"><div style="font-size:0.78rem; color:var(--muted);"><strong>Video Anlatım QR</strong><br><a href="${draftState.video_url.trim()}" target="_blank" style="color:var(--blue);">${draftState.video_url.trim()}</a></div></div>`
+      : '';
+
     let text = document.getElementById('noteBody').value || '';
 
     const stepTokens = [];
@@ -553,7 +626,8 @@ Rules:
     document.getElementById('manageNotesList').innerHTML = remoteNotes.map(n => {
       const linkSyntax = `[[${n.id}|${n.title}]]`;
       const enBadge = (n.body_en && n.body_en.trim()) ? ' · EN ✓' : '';
-      return `<div class="manage-card ${n.id === editingNoteId ? 'editing' : ''}"><div class="manage-title">${n.title}</div><div class="manage-meta">${n.category} · ${n.date}${enBadge}</div><div class="manage-actions"><button onclick="loadNoteForEdit('${n.id}')">Düzenle</button><button onclick='insertWithUndo(${JSON.stringify(linkSyntax)})'>Link Ekle</button><button onclick='copyOnly(${JSON.stringify(linkSyntax)})'>Link Kopyala</button><button class="danger" onclick="deleteNote('${n.id}')">Sil</button></div></div>`;
+      const qrBadge = (n.video_url && n.video_url.trim()) ? ' · QR ▶' : '';
+      return `<div class="manage-card ${n.id === editingNoteId ? 'editing' : ''}"><div class="manage-title">${n.title}</div><div class="manage-meta">${n.category} · ${n.date}${enBadge}${qrBadge}</div><div class="manage-actions"><button onclick="loadNoteForEdit('${n.id}')">Düzenle</button><button onclick='insertWithUndo(${JSON.stringify(linkSyntax)})'>Link Ekle</button><button onclick='copyOnly(${JSON.stringify(linkSyntax)})'>Link Kopyala</button><button class="danger" onclick="deleteNote('${n.id}')">Sil</button></div></div>`;
     }).join('') || '<div style="color:var(--muted); font-size:0.85rem;">Not yok.</div>';
   }
   function loadNoteForEdit(id) {
@@ -562,7 +636,7 @@ Rules:
     draftState = {
       title: n.title || '', body: n.body || '', sidenotes: Array.isArray(n.sidenotes) ? JSON.parse(JSON.stringify(n.sidenotes)) : [],
       title_en: n.title_en || '', body_en: n.body_en || '', sidenotes_en: Array.isArray(n.sidenotes_en) ? JSON.parse(JSON.stringify(n.sidenotes_en)) : [],
-      category: n.category || ''
+      category: n.category || '', video_url: n.video_url || ''
     };
     syncStateToInputs(); updatePreview(); saveDraft(); renderManageNotes();
   }
@@ -596,7 +670,8 @@ Rules:
         sidenotes: (draftState.sidenotes || []).filter(s => s.text.trim()),
         title_en: (draftState.title_en || '').trim(),
         body_en: (draftState.body_en || '').trim(),
-        sidenotes_en: (draftState.sidenotes_en || []).filter(s => s.text.trim())
+        sidenotes_en: (draftState.sidenotes_en || []).filter(s => s.text.trim()),
+        video_url: (draftState.video_url || '').trim()
       };
       if (editingNoteId) { const i = notes.findIndex(x => x.id === editingNoteId); if (i >= 0) notes[i] = payload; else notes.unshift(payload); }
       else notes.unshift(payload);
