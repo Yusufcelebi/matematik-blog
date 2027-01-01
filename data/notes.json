@@ -1,5 +1,17 @@
 [
   {
+    "id": "not-1798830241348",
+    "title": "Fredholm İntegral Denklemleri",
+    "category": "İntegral Denklemlere Giriş",
+    "date": "2027-01-01",
+    "body": "$$u(x) = f(x) + \\lambda \\cdot \\int_{g(x)}^{h(x)} K(x,t) \\cdot u(t)\\,dt$$\n\nGenel integral denklem tipinin üstte verilen gibi olduğunu ilk not üzerinde görmüştük. Bu not özelinde ise alt tipleri tanımak adına denklemde bulunan ögelere bir takım sınırlandırmalarda bulunacağız. Bunun için iki temel integral denklem tipinin olduğunu söylemekte ve ikisini de belirlerken asıl dikkat edilmesi gereken noktanın integralin limitleri olduğunu bilmeliyiz. O halde, aşağıda verilen yeni denklemi inceleyelim:\n\n$$u(x) = f(x) + \\lambda \\cdot \\int_{a}^{b} K(x,t) \\cdot u(t)\\,dt \\tag{1}$$\n\nBurada $a,b \\in \\mathbb{R}$ olup integralin sayı değerli limitleridir. Özel isimlendirme olarak (1) formatındaki integral denklemlere **Fredholm İntegral Denklemleri** denilecektir. Burada limitlerin Fredholm tipinde bir denklemin içerdiği fonksiyonların tanım aralıklarına olan etkisini şöyle gösterebiliriz:\n\n$$D(K) = [a,b] \\times [a,b], \\quad D(f) = [a,b], \\quad a \\leq x \\leq b, \\quad a \\leq t \\leq b.$$\n\nNot özelinde bakacağımız diğer alt başlıklar ise benzer isimlendirmelere sahip olacak; örneğin, $f(x)=0$ durumunda (1) numaralı denklemin yeni hali olan:\n\n$$u(x) = \\lambda \\cdot \\int_{a}^{b} K(x,t) \\cdot u(t)\\,dt$$\n\ndenklemi aynı şekilde $a,b \\in \\mathbb{R}$ limitleri için **Homojen Fredholm İntegral Denklemi** olacaktır. Bir diğer hali ise incelemesi açısından çok önemlidir ve bilinmeyen $u(x)$ fonksiyonunun sadece integral içerisinde $u(t)$ halinde bulunduğu halidir. Temsili olarak, $a,b \\in \\mathbb{R}$ için;\n\n$$\\varphi(x) = f(x) + \\lambda \\cdot \\int_{a}^{b} K(x,t) \\cdot u(t)\\,dt$$\n\nyazılabilir ve **1. Cins Fredholm İntegral Denklemi** denir.\n\n1. cins gibi 2. cins Fredholm integral denklemi vardır ancak hemen geçmeden önce 1. cinse somut bir örnek olarak aşağıda verilen denklemi düşününüz:\n\n$$\\sin(x) = x^2 + \\int_{0}^{1} e^{xt} \\cdot u(t)\\,dt$$\n\nögeleri üzerinden düşünürsek; $\\varphi(x) = \\sin(x)$, $f(x)=x^2$ ve $u(x) \\sim u(t)$ fonksiyonları için bu bir homojen olmayan 1. cins Fredholm integral denklemidir.\n\nO halde, Fredholm integral denklemlerin inceleyeceğimiz son türü olan 2. cins olana geçebiliriz ve bu tür denklemlerde $u(x)$ bilinmeyen fonksiyonunun hem integral içinde ve dışında olacağını bilerek (1) numaralı denklemin temsilini örnek gösterebiliriz. Bir sonraki notta ise diğer bir tür olan Volterra integral denklemleri inceliyor olacağız.",
+    "sidenotes": [],
+    "title_en": "",
+    "body_en": "",
+    "sidenotes_en": [],
+    "video_url": ""
+  },
+  {
     "id": "not-1798827896982",
     "title": "Genel Formatı ile İntegral Denklemler",
     "category": "İntegral Denklemlere Giriş",
