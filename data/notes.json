@@ -1,5 +1,17 @@
 [
   {
+    "id": "not-1798832159144",
+    "title": "Denklemlerin Lineerliği",
+    "category": "İntegral Denklemlere Giriş",
+    "date": "2027-01-01",
+    "body": "$n \\in \\mathbb {Z^+}$ olmak üzere, $$u(x)=f(x)+ \\lambda \\cdot \\int_{a}^{b} K(x,t) \\cdot [u(t)]^n\\,dx$$ denklemini ele alalım. [1]\nBir Fredholm (Volterra) denkleminin lineerliği incelenirken integral altında bulunan bilinmeyen fonksiyonun derecesine göre hareket edilir ve çok basit bir karar verilir.\n\\begin{enumerate}\n\\item $n=1$ için denkleme **Lineer** integral denklem denir.\n\\item $n \\neq 1$ için denkleme **Lineer Olmayan** integral denklem denir.\n\\end{enumerate}\nBu sınıflandırma metodu aynı şekilde kuvvetine göre integral dışında bulunan bilinmeyen fonksiyon içinde geçerlidir. Temsili olarak bu denklem: $$[u(x)]^n=f(x)+ \\lambda \\cdot \\int_{a}^{b} K(x,t) \\cdot u(t)\\,dx$$ yazılabilir. \nDers özelinde bir not: İntegral Denklemlere Giriş için alacağımız tüm denklem türleri çözüme ulaşmak anlamında lineer olanlar seçilecektir. İlerleyen ders kitaplarında bu durum değişik gösterir.",
+    "sidenotes": [],
+    "title_en": "",
+    "body_en": "",
+    "sidenotes_en": [],
+    "video_url": ""
+  },
+  {
     "id": "not-1798831148136",
     "title": "Volterra İntegral Denklemleri",
     "category": "İntegral Denklemlere Giriş",
