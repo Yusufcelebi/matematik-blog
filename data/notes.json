@@ -1,5 +1,26 @@
 [
   {
+    "id": "not-1798827896982",
+    "title": "Genel Formatı ile İntegral Denklemler",
+    "category": "İntegral Denklemlere Giriş",
+    "date": "2027-01-01",
+    "body": "İntegral denklemler bir $u(x)$ bilinmeyen fonksiyonunun integral içinde (ve dışında da bulunabileceği şekilde) yer aldığı denklemlerdir. Örneğin, $$u(x) = f(x) + \\lambda \\cdot \\int_{g(x)}^{h(x)} K(x,t) \\cdot u(t)\\,dt \\tag{1}$$ ile verilen tipik bir integral denklemini ele alalım. [1] Diferansiyel veya integral denklem fark etmeksizin çözümün en önemli aşaması denklemi tanımaktır. Tanımaktan kasıt ise ögelerine ayırabilmek, ögelerinin varlığı, yokluğu veya değeri üzerinden gerektikçe isimlendirebilmektir. Bunun temelinde ise uygun denkleme uygun çözüm yatar. Almış olduğumuz (1) numaralı denklemi ögelerine ayırarak başlayabiliriz.\n\\begin{enumerate}\n  \\item $u(x)$ ve $u(t)$ bilinmeyen fonksiyondur.\n  \\item $\\lambda$ bir parametredir. [2]\n  \\item $f(x)$ homojenlik durumunu ilgilendiren tek değişkenli fonksiyondur.\n  \\item $K(x,t)$ denklemin çekirdek fonksiyonudur.\n\\end{enumerate}\nÖgelerine ayrılmış genel bir denklem tipi görüyoruz ve bu bir integral denklem olduğundan diferansiyeller ve nelere göre oldukları çok önemlidir. Bu sebeple;\n- İntegral $\\,dt$ diferansiyeline göre alındığından integral içerisinde yer alan çekirdek fonksiyona ait $x$ değişkenini bir sabit olarak almak gerekir.\n- Burada sınırlar olan $g(x)$ ve $h(x)$, $x$'e bağlı tek değişkenli fonksiyonlar olup son durumda integral sonucu $x$'e bağlı göreceğiz. \nçıkarımlarını bilmek gerekir. \nSınıflandırmalarda, integrasyon limitleri olan $g(x)$ ve$h(x)$ fonksiyonlarının sabit olup olmama durumlarına ya da özel durumlarda sonsuzluk barındırmalarına göre hareket edilecektir.",
+    "sidenotes": [
+      {
+        "num": 1,
+        "text": "Denklemden anlaşılacağı üzere $u(x)$ ve $u(t)$ bilinmeyen fonksiyonun integral içindeki ve dışındaki halleridir."
+      },
+      {
+        "num": 2,
+        "text": "Parametre üzerine irdelemeler yapılacaktır."
+      }
+    ],
+    "title_en": "",
+    "body_en": "",
+    "sidenotes_en": [],
+    "video_url": ""
+  },
+  {
     "id": "not-1798827033575",
     "title": "Genel Formatı ile İntegral Denklemler",
     "category": "İntegral Denklemlere Giriş",
