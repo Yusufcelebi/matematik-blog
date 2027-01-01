@@ -1,5 +1,17 @@
 [
   {
+    "id": "not-1798839152406",
+    "title": "Tekil İntegral Denklemler ve Abel İntegral Denklemi",
+    "category": "İntegral Denklemlere Giriş",
+    "date": "2027-01-01",
+    "body": "Bir integral denklemin tekil integral denklem belirtebilmesi için iki durum söz konusudur:\n- Limitlerden birinde ya da her ikisinde de sonsuz olan (improper) integral içerenler ve\n- Limitlerin sonlu olması durumunda çekirdek fonksiyonun ($K(x,t)$) tanımsız olması ya da ara değerlerde tanımsızlığa uğraması integral denklemi tekile çevirir.\nBir örnek ile tekil integral denklemleri daha iyi anlayalım. $\\Phi (x) = \\int_{0}^{x} \\frac {1}{x-t} \\cdot u(t) \\,dt$ integral denklemi bir tekil integral denklem belirtir. Çünkü, integralin üst limiti olan $x$, $t = x$ için çekirdek fonksiyon $K(x,t)=\\frac {1}{x-t}$'yi tanımsız hale getirir; $K(x,x)= \\frac{1}{0}.$\nÖte yandan improper, sınırları sonlu olmayan, integral için bir örnek: $\\Phi (x) = \\int_{0}^{\\infty} e^{xt} \\cdot u(t) \\,dt$ verilebilir ve aynı şekilde bir tekil integral denklem olacaktır çünkü üst limiti sonsuzdur ve aynı şekilde bu limit çekirdek fonksiyona uygulandığında sonsuza ıraksayacağı kısacası tanımsızlığa götüreceği şu şekilde görülebilir: $$\\lim_{t \\to \\infty} K(x,t) = lim_{t \\to \\infty} e^{xt} = e^{x\\cdot \\infty} = e^\\infty = \\infty$$\nTanımı vererek aslında tekil integral denklemleri burada tamamlayabiliriz ancak notun sonuna kritik ve bir o kadarda kullanışlı bir tekil integral denklem örneği vererek kapatmak çok daha işlevli olacaktır. Bu örnek için öncelikle denklemin neye yönelik olduğunu açıklayarak başlayacağız:\nDüşey düzelmede verilmiş bir S eğrisi boyunca A noktasından başlayarak P noktasına gelmesi istenen kütlenin hareket denklemi Abel tarafından $$f(x)=\\int_{0}^{x}\\frac{u(t)}{\\sqrt{x-t}}\\,dt \\tag{1}$$ olarak hesaplanmıştır. Bu bir integral denklemdir ve sınıflandırması ise 1. cins tekil bir Volterra denklemi olacaktır. Bunun yanında, denklem lineerdir ve $f(x)$'e bağlı olarak homojenliği sağlanabilir. Hareketin genellemesi sonrası denklemin standardize edilmiş hali ise $$f(x)=\\int_{0}^{x}\\frac{u(t)}{(x-t)^\\alpha}\\,dt, \\hspace{0.3cm} 0<\\alpha<1 \\tag{2}$$ olup (1) numaralı denklem $\\alpha = \\frac{1}{2}$ için Abel'in bulduğudur ve (2) numaralı standart hal ise adına ithafen Genelleştirilmiş Abel integral denklemi olarak isimlendirilir. \nÖzel olarak, 2. cins Genelleştirilmiş Abel integral denklemi de mevcuttur bunun için integral dışında da bilinmeyen fonksiyon aşağıda verildiği gibi mevcuttur. $$u(x)=f(x) + \\lambda \\cdot \\int_{0}^{x}\\frac{u(t)}{(x-t)^\\alpha}\\,dt, \\hspace{0.3cm} 0<\\alpha<1.$$\nBir sonraki notta sınıflandırmış olduğumuz bu integral denklemlere yönelik çözümün ne olduğunu ve bir çözümün sağlanmasını test edeceğiz.",
+    "sidenotes": [],
+    "title_en": "",
+    "body_en": "",
+    "sidenotes_en": [],
+    "video_url": ""
+  },
+  {
     "id": "not-1798836429930",
     "title": "İntegro Diferansiyel Denklemler",
     "category": "İntegral Denklemlere Giriş",
