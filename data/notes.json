@@ -15,9 +15,18 @@
         "text": "Parametre üzerine irdelemeler yapılacaktır."
       }
     ],
-    "title_en": "",
-    "body_en": "",
-    "sidenotes_en": [],
+    "title_en": "Integral Equations with General Format",
+    "body_en": "Integral equations are equations in which an unknown function $u(x)$ appears inside the integral (as well as possibly outside). For example, let us consider a typical integral equation given by $$u(x) = f(x) + \\lambda \\cdot \\int_{g(x)}^{h(x)} K(x,t) \\cdot u(t)\\,dt \\tag{1}$$ [1] Regardless of whether it is a differential or an integral equation, the most important stage of the solution is to recognize the equation. By recognition, we mean the ability to decompose it into its components and, when necessary, to name them based on the existence, absence, or value of these components. The foundation of this lies in applying the appropriate solution method to the appropriate equation. We can begin by decomposing our numbered (1) equation into its components.\n\\begin{enumerate}\n  \\item $u(x)$ and $u(t)$ are unknown functions.\n  \\item $\\lambda$ is a parameter. [2]\n  \\item $f(x)$ is a single-variable function concerning the homogeneity condition.\n  \\item $K(x,t)$ is the kernel function of the equation.\n\\end{enumerate}\nWe see a general equation type decomposed into its components, and since this is an integral equation, the differentials and what they are taken with respect to are very important. For this reason,\n- Since the integral is taken with respect to the $\\,dt$ differential, the variable $x$ belonging to the kernel function inside the integral must be treated as a constant.\n- Here, the limits $g(x)$ and $h(x)$ are single-variable functions depending on $x$, and in the final case, we will see the result of the integral depending on $x$.\nit is necessary to know these deductions. \nIn classifications, actions will be taken according to whether the integration limits $g(x)$ and $h(x)$ functions are constant or not, or in special cases, whether they contain infinity.",
+    "sidenotes_en": [
+      {
+        "num": 1,
+        "text": "As can be understood from the equation, $u(x)$ and $u(t)$ are the forms of the unknown function inside and outside the integral."
+      },
+      {
+        "num": 2,
+        "text": "Examinations will be made on the parameter."
+      }
+    ],
     "video_url": ""
   },
   {
