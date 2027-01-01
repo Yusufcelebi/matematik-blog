@@ -1,5 +1,17 @@
 [
   {
+    "id": "not-1798831148136",
+    "title": "Volterra İntegral Denklemleri",
+    "category": "İntegral Denklemlere Giriş",
+    "date": "2027-01-01",
+    "body": "İntegral denklemleri sınıflandırmaya devam ediyoruz ve bu notta yine integral limitleri üzerinden değerlendirilen bir türü tanıyacağız. Aşağıda genel formatı verilmiş üzere **Volterra İntegral Denklemleri**: $$u(x) = f(x) + \\lambda \\cdot \\int_{a}^{x} K(x,t) \\cdot ut(t)\\,dt \\tag{1}$$ tıpkı Fredholm integral denklemlerinde olduğu gibi sınır gerçel bir sayıdır, $a \\in \\mathbb{R}$. Alt sınıflandırmalarda da bir fark olmayacak ve benzer incelemeler yapacağız. $f(x)=0$ durumu yani **Homojen Volterra İntegral Denklemi** için temsil: $$u(x) = \\lambda \\cdot \\int_{a}^{x} K(x,t) \\cdot ut(t)\\,dt$$ yazılacaktır. $u(x)$ bilinmeyen fonksiyonunun sadece integral işaretinin içinde bulunduğu hali ile: $$\\Phi(x) = f(x) + \\lambda \\cdot \\int_{a}^{x} K(x,t) \\cdot ut(t)\\,dx$$ denklemine de **1. cins Volterra İntegral Denklemi** denir iken (1) numaralı denklem bilinmeyen fonksiyonu $u(x) \\sim u(t)$ hem integral içerisinde hem de dışarısında olduğundan **2. cins Volterra İntegral Denklemi** olacaktır. Bir sonraki notta öğrenmiş olduğumuz bu iki tür integral denklemin lineerlik özelliği üzerine konuşacağız.",
+    "sidenotes": [],
+    "title_en": "",
+    "body_en": "",
+    "sidenotes_en": [],
+    "video_url": ""
+  },
+  {
     "id": "not-1798830241348",
     "title": "Fredholm İntegral Denklemleri",
     "category": "İntegral Denklemlere Giriş",
