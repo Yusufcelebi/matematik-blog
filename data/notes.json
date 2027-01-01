@@ -34,7 +34,12 @@
     ],
     "title_en": "Linearity of Equations",
     "body_en": "Let $n \\in \\mathbb {Z^+}$ and consider the equation $$u(x)=f(x)+ \\lambda \\cdot \\int_{a}^{b} K(x,t) \\cdot [u(t)]^n\\,dx$$. [1]\nWhen examining the linearity of a Fredholm (Volterra) equation, we proceed based on the degree of the unknown function under the integral sign and make a very simple determination.\n\\begin{enumerate}\n\\item For $n=1$, the equation is called a **Linear** integral equation.\n\\item For $n \\neq 1$, the equation is called a **Nonlinear** integral equation.\n\\end{enumerate}\nThis classification method is similarly valid for the unknown function outside the integral according to its power. Representatively, this equation can be written as: $$[u(x)]^n=f(x)+ \\lambda \\cdot \\int_{a}^{b} K(x,t) \\cdot u(t)\\,dx$$.\nA note specific to the course: For our Introduction to Integral Equations, all types of equations we will consider will be chosen as linear ones in terms of reaching a solution. This situation varies in advanced textbooks.",
-    "sidenotes_en": [],
+    "sidenotes_en": [
+      {
+        "num": 1,
+        "text": "The upper limit of the integral given in the equation can be modified to be suitable for Fredholm or Volterra."
+      }
+    ],
     "video_url": ""
   },
   {
