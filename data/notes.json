@@ -1,5 +1,26 @@
 [
   {
+    "id": "not-1798836429930",
+    "title": "İntegro Diferansiyel Denklemler",
+    "category": "İntegral Denklemlere Giriş",
+    "date": "2027-01-01",
+    "body": "İntegro Diferansiyel Denklemler adından da anlaşılacağı üzere bilinmeyen fonksiyonun hem türevini hem de kendisini denklemde görebildiğimiz özel bir formdur. Burada, mertebeli türev integralin dışında iken fonksiyonun kendisi ise integral içinde kalacak şekilde: $$u^{(n)}(x) = f(x) + \\lambda \\cdot \\int_{g(x)}^{h(x)} K(x,t)\\cdot u(t)\\,dt$$ yazılır ve denkleme **n. mertebeden İntegro Diferansiyel Denklem** denir.\nİntegro diferansiyel denklemlere ait alt türler incelenirken integralin limitlerine göre değerlendirmeler yapılır. Bu sebeple, $$u^{(k)}(x) = f(x) + \\lambda \\cdot \\int_{a}^{b} K(x,t)\\cdot u(t)\\,dt$$ biçiminde yazılan denklemler **Fredholm İntegro Diferansiyel Denklemi* olacaktır. [1] Burada, $u^{(k)}(x) = \\frac{df}{dx}$ olup k. mertebeden türevi ifade eder. \nBir integro diferansiyel denklem çözümüne yönelik bir başlangıç-değer koşulu ile verilir. Bunu somut bir örnekle verelim; $$u''(x) + u'(x) = x - sin(x) - \\int_{0}^{\\frac{\\pi}{2}} x\\cdot u(t)\\,dt, \\hspace{0.3cm}u(0)=0, u'(0)=1.$$ Bu şekilde verilen denkleme 2. mertebeden Fredholm integro diferansiyel denklemidir. \nBenzer bir mantıkla integral üst limitinin $x$ olacağı şekilde bir *Volterra İntegro Diferansiyel Denklem* temsili aşağıdaki gibi olacaktır: $$u^{(k)}(x) = f(x) + \\lambda \\cdot \\int_{a}^{x} K(x,t)\\cdot u(t)\\,dt$$ Başlangıç-değer koşulu ile verilmiş bir örneği ise; $$u'(x) = 1 + \\int_{0}^{x} x\\cdot u(t)\\,dt, \\hspace{0.3cm} u(0)=0 \\tag{1}$$ verilebilir. İsimlendirme olarak 1. mertebeden Volterra integro diferansiyel denklemi alınır. \nMertebesi $n$ olan bir integro diferansiyel denklemde çözüme yönelik $n$ adet başlangıç-değer koşulu bulunur. [2]",
+    "sidenotes": [
+      {
+        "num": 1,
+        "text": "Fredholm denklemlerde integral limitleri hatırlanacağı üzere gerçel sayılardan oluşur."
+      },
+      {
+        "num": 2,
+        "text": "(1) Örneğin, (1) numaralı denklem 1. mertebeden alınmıştır ve 1 adet koşul bulunur. $u(0)=0$"
+      }
+    ],
+    "title_en": "",
+    "body_en": "",
+    "sidenotes_en": [],
+    "video_url": ""
+  },
+  {
     "id": "not-1798832159144",
     "title": "Denklemlerin Lineerliği",
     "category": "İntegral Denklemlere Giriş",
