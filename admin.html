@@ -618,9 +618,17 @@ Rules:
     try {
       const res = await fetch(apiUrl + '?t=' + Date.now(), { headers });
       const data = await res.json();
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} — ${data.message || 'Bilinmeyen hata'}`);
+      }
+      if (!data.content) {
+        throw new Error('Dosya içeriği boş geldi (content alanı yok).');
+      }
       remoteNotes = JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g, '')))));
       renderManageNotes();
-    } catch (e) { listEl.innerHTML = `<div style="color:var(--danger); font-size:0.85rem;">Hata: ${e.message}</div>`; }
+    } catch (e) {
+      listEl.innerHTML = `<div style="color:var(--danger); font-size:0.85rem; line-height:1.5;">Hata: ${e.message}</div>`;
+    }
   }
   function renderManageNotes() {
     document.getElementById('manageNotesList').innerHTML = remoteNotes.map(n => {
