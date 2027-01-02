@@ -4,8 +4,13 @@
     "title": "Sınıflandırma Üzerine Kısa Tekrar",
     "category": "İntegral Denklemlere Giriş",
     "date": "2027-01-02",
-    "body": "Sınıflandırma üzerinde son bir tekrar yapalım. B",
-    "sidenotes": [],
+    "body": "Sınıflandırma üzerinde son bir tekrar yapalım. Bu not özelinde uzun uzadıya denklemler yer alamayacak sadece denkleme o isimlendirmeyi sağlayan duruma odaklanılacak. Sınıflandırma yaparken referans alınan noktalar integral limitleri, bilinmeyen fonksiyonun integral dışındaki durumu, homojenlik ve lineerlik ve son olarak denklemin bilinmeyen fonksiyona ait en az bir türevi de içermesi olacak. [1]\n\\begin{enumerate}\n\\item İntegral sınırlarına göre denklemler\n\\begin{itemize}\n\\item $\\int_{a}^{b}$, $a,b \\in \\mathbb{R}$ olacak şekilde ise Fredholm\n\\item $\\int_{a}^{x}$, $a \\in \\mathbb{R}$ olacak şekilde ise Volterra\n\\item $\\int_{a}^{\\infty}$, $\\int_{-\\infty}^{b}$ gibi sonsuzluklar barındırıyorsa ya da $\\int_{a}^{b}$ için $\\exists c\\in [a,b]$ için $K(x,c)$ tanımsızlığa uğruyorda Tekil\n\\end{itemize}\n\\item Bilinmeyen fonksiyonun integral dışındaki durumuna göre denklemler\n\\begin{itemize}\n\\item $u(x)= . . . \\int . . . u(t)\\,dt$ biçiminde ise 2. Cins\n\\item $\\varphi( x)= . . . \\int . . . u(t)\\,dt$ biçiminde ise 1. Cins\n\\end{itemize}\n\\item Homojenlik ve Lineerlik\n\\begin{itemize}\n\\item $[u(x)]^m= . . . \\int . . . [u(t)]^n\\,dt$ denkleminde $m,n\\in \\mathbb{R}$ gerçel sayıları $m=n=1$ eşitliğini sağlıyorlarsa Lineer en az biri sağlamıyor ise Lineer değil\n\\item $u(x) = f(x) + \\lambda \\cdot \\int_{a}^{b} K(x,t) \\cdot u(t) \\,dt$ genel denklemi $\\forall x \\in [a,b]$ için $f(x)=0$ sağlıyorsa Homojen sağlamıyor ise homojen değil\n\\end{itemize}\n\\item Bilinmeyen fonksiyonun türevini içeren denklemler\n\\begin{itemize}\n\\item integral denklemde integral dışında bulunan kısım özelinde bilinmeyen fonksiyonun $n$. mertebeden türevini içeriyorsa integro diferansiyel denklem ($n \\in \\mathbb{N \\setminus \\{0}\\}$)\n\\end{itemize}\n\\end{enumerate}\nBu sayede bir integral denklemi çözmemiz için gereken teknikleri öğrenme adına son işimizi tamamlamış olduk. Leibntiz kuralı, çok katlı integrallerin indirgenmesi gibi teknikler için bir sonraki notlara geçebilirsiniz.",
+    "sidenotes": [
+      {
+        "num": 1,
+        "text": "Sınırlar haricindeki diğer türlere bağlı isimlendirmeler için örnek verilen sınır üzerinden düşünmekte zorunda değiliz. Örneğin, homojen olmayan bir fredholm denklem olabileceği gibi volterra da gayet olabilir. "
+      }
+    ],
     "title_en": "",
     "body_en": "",
     "sidenotes_en": [],
