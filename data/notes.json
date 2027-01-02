@@ -15,7 +15,7 @@
     "id": "not-1798836429930",
     "title": "İntegro Diferansiyel Denklemler",
     "category": "İntegral Denklemlere Giriş",
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "body": "İntegro Diferansiyel Denklemler adından da anlaşılacağı üzere bilinmeyen fonksiyonun hem türevini hem de kendisini denklemde görebildiğimiz özel bir formdur. Burada, mertebeli türev integralin dışında iken fonksiyonun kendisi ise integral içinde kalacak şekilde: $$u^{(n)}(x) = f(x) + \\lambda \\cdot \\int_{g(x)}^{h(x)} K(x,t)\\cdot u(t)\\,dt$$ yazılır ve denkleme **n. mertebeden İntegro Diferansiyel Denklem** denir.\nİntegro diferansiyel denklemlere ait alt türler incelenirken integralin limitlerine göre değerlendirmeler yapılır. Bu sebeple, $$u^{(k)}(x) = f(x) + \\lambda \\cdot \\int_{a}^{b} K(x,t)\\cdot u(t)\\,dt$$ biçiminde yazılan denklemler **Fredholm İntegro Diferansiyel Denklemi* olacaktır. [1] Burada, $u^{(k)}(x) = \\frac{df}{dx}$ olup k. mertebeden türevi ifade eder. \nBir integro diferansiyel denklem çözümüne yönelik bir başlangıç-değer koşulu ile verilir. Bunu somut bir örnekle verelim; $$u''(x) + u'(x) = x - sin(x) - \\int_{0}^{\\frac{\\pi}{2}} x\\cdot u(t)\\,dt, \\hspace{0.3cm}u(0)=0, u'(0)=1.$$ Bu şekilde verilen denkleme 2. mertebeden Fredholm integro diferansiyel denklemidir. \nBenzer bir mantıkla integral üst limitinin $x$ olacağı şekilde bir *Volterra İntegro Diferansiyel Denklem* temsili aşağıdaki gibi olacaktır: $$u^{(k)}(x) = f(x) + \\lambda \\cdot \\int_{a}^{x} K(x,t)\\cdot u(t)\\,dt$$ Başlangıç-değer koşulu ile verilmiş bir örneği ise; $$u'(x) = 1 + \\int_{0}^{x} x\\cdot u(t)\\,dt, \\hspace{0.3cm} u(0)=0 \\tag{1}$$ verilebilir. İsimlendirme olarak 1. mertebeden Volterra integro diferansiyel denklemi alınır. \nMertebesi $n$ olan bir integro diferansiyel denklemde çözüme yönelik $n$ adet başlangıç-değer koşulu bulunur. [2]",
     "sidenotes": [
       {
@@ -27,9 +27,18 @@
         "text": "(1) Örneğin, (1) numaralı denklem 1. mertebeden alınmıştır ve 1 adet koşul bulunur. $u(0)=0$"
       }
     ],
-    "title_en": "",
-    "body_en": "",
-    "sidenotes_en": [],
+    "title_en": "Integro-Differential Equations",
+    "body_en": "As the name suggests, integro-differential equations are a special form where we can see both the derivative and the function itself in the equation. Here, written such that the nth-order derivative is outside the integral while the function itself remains inside the integral: $$u^{(n)}(x) = f(x) + \\lambda \\cdot \\int_{g(x)}^{h(x)} K(x,t)\\cdot u(t)\\,dt$$ and the equation is called an **nth-order Integro-Differential Equation**.\nWhen examining subtypes of integro-differential equations, evaluations are made according to the limits of the integral. For this reason, equations written in the form $$u^{(k)}(x) = f(x) + \\lambda \\cdot \\int_{a}^{b} K(x,t)\\cdot u(t)\\,dt$$ will be a **Fredholm Integro-Differential Equation**. [1] Here, $u^{(k)}(x) = \\frac{df}{dx}$ denotes the kth-order derivative.\nAn integro-differential equation is given with an initial-value condition for its solution. Let us give this with a concrete example; $$u''(x) + u'(x) = x - sin(x) - \\int_{0}^{\\frac{\\pi}{2}} x\\cdot u(t)\\,dt, \\hspace{0.3cm}u(0)=0, u'(0)=1.$$ The equation given in this way is a 2nd-order Fredholm integro-differential equation.\nWith a similar logic, a *Volterra Integro-Differential Equation* representation where the upper limit of the integral is $x$ will be as follows: $$u^{(k)}(x) = f(x) + \\lambda \\cdot \\int_{a}^{x} K(x,t)\\cdot u(t)\\,dt$$ An example given with an initial-value condition can be given as; $$u'(x) = 1 + \\int_{0}^{x} x\\cdot u(t)\\,dt, \\hspace{0.3cm} u(0)=0 \\tag{1}$$ By nomenclature, it is taken as a 1st-order Volterra integro-differential equation.\nIn an integro-differential equation of order $n$, there are $n$ initial-value conditions directed towards the solution. [2]",
+    "sidenotes_en": [
+      {
+        "num": 1,
+        "text": "As will be recalled, in Fredholm equations, the integral limits consist of real numbers."
+      },
+      {
+        "num": 2,
+        "text": "(1) For example, the equation numbered (1) is taken as 1st-order and there is 1 condition. $u(0)=0$"
+      }
+    ],
     "video_url": ""
   },
   {
