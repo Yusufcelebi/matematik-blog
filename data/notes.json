@@ -11,9 +11,14 @@
         "text": "Sınırlar haricindeki diğer türlere bağlı isimlendirmeler için örnek verilen sınır üzerinden düşünmekte zorunda değiliz. Örneğin, homojen olmayan bir fredholm denklem olabileceği gibi volterra da gayet olabilir. "
       }
     ],
-    "title_en": "",
-    "body_en": "",
-    "sidenotes_en": [],
+    "title_en": "A Brief Review on Classification",
+    "body_en": "Let us make a final review on classification. In these particular notes, lengthy equations will not be included; instead, we will focus solely on the conditions that give the equation its name. The reference points when performing classification will be the integral limits, the status of the unknown function outside the integral, homogeneity and linearity, and finally, whether the equation contains at least one derivative of the unknown function [1].\n\\begin{enumerate}\n\\item Equations according to integral limits\n\\begin{itemize}\n\\item Fredholm if $\\int_{a}^{b}$ such that $a,b \\in \\mathbb{R}$\n\\item Volterra if $\\int_{a}^{x}$ such that $a \\in \\mathbb{R}$\n\\item Singular if it contains infinities such as $\\int_{a}^{\\infty}$, $\\int_{-\\infty}^{b}$, or if $K(x,c)$ becomes undefined for some $c\\in [a,b]$ in $\\int_{a}^{b}$\n\\end{itemize}\n\\item Equations according to the status of the unknown function outside the integral\n\\begin{itemize}\n\\item 2nd Kind if in the form $u(x)= . . . \\int . . . u(t)\\,dt$\n\\item 1st Kind if in the form $\\varphi( x)= . . . \\int . . . u(t)\\,dt$\n\\end{itemize}\n\\item Homogeneity and Linearity\n\\begin{itemize}\n\\item In the equation $[u(x)]^m= . . . \\int . . . [u(t)]^n\\,dt$, if the real numbers $m,n\\in \\mathbb{R}$ satisfy $m=n=1$, it is Linear; if at least one does not satisfy this, it is Non-linear\n\\item If the general equation $u(x) = f(x) + \\lambda \\cdot \\int_{a}^{b} K(x,t) \\cdot u(t) \\,dt$ satisfies $f(x)=0$ for $\\forall x \\in [a,b]$, it is Homogeneous; if it does not satisfy this, it is non-homogeneous\n\\end{itemize}\n\\item Equations containing the derivative of the unknown function\n\\begin{itemize}\n\\item integro-differential equation if it contains the $n$-th order derivative of the unknown function, specifically in the part outside the integral within the integral equation ($n \\in \\mathbb{N \\setminus \\{0}\\}$)\n\\end{itemize}\n\\end{enumerate}\nThus, we have completed our final task in order to learn the techniques required to solve an integral equation. You may proceed to the next notes for techniques such as Leibniz's rule and the reduction of multiple integrals.",
+    "sidenotes_en": [
+      {
+        "num": 1,
+        "text": "For classifications based on types other than the limits, we do not have to think strictly in terms of the given boundary example. For instance, a Fredholm equation can very well be non-homogeneous, just as a Volterra equation can be."
+      }
+    ],
     "video_url": ""
   },
   {
